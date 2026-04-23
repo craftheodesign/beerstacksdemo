@@ -1,0 +1,2333 @@
+<!DOCTYPE html><html lang="ko"><head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beerstacks · B2B 맥주 유통 플랫폼</title>
+<style>
+/* Beerstacks — B2B beer wholesale platform
+   Design system: Karrot-inspired (Seed Design)
+   Orange #f97316 as singular accent
+*/
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
+
+:root {
+  /* Palette */
+  --carrot-100: #fff2ec;
+  --carrot-400: #ffb999;
+  --carrot-600: #f97316;
+  --carrot-700: #e14d00;
+  --carrot-800: #b93901;
+
+  --gray-00: #ffffff;
+  --gray-50: #fafbfc;
+  --gray-100: #f7f8f9;
+  --gray-200: #f3f4f5;
+  --gray-300: #eeeff1;
+  --gray-400: #dcdee3;
+  --gray-500: #c6cad2;
+  --gray-600: #b0b3ba;
+  --gray-700: #868b94;
+  --gray-800: #555d6d;
+  --gray-900: #2d3139;
+  --gray-1000: #1a1c20;
+
+  --red-700: #fa342c;
+  --blue-600: #5e98fe;
+  --blue-700: #217cf9;
+  --green-700: #079171;
+  --yellow-700: #9b7821;
+
+  /* Semantic */
+  --bg: var(--gray-00);
+  --bg-fill: var(--gray-100);
+  --bg-basement: var(--gray-200);
+  --fg: var(--gray-1000);
+  --fg-muted: var(--gray-800);
+  --fg-subtle: var(--gray-700);
+  --fg-placeholder: var(--gray-600);
+  --stroke-subtle: rgba(0,0,0,0.08);
+  --stroke-muted: rgba(0,0,0,0.12);
+  --stroke-neutral: var(--gray-400);
+
+  /* Shadows */
+  --s1: 0px 1px 4px rgba(0,0,0,0.08);
+  --s2: 0px 2px 10px rgba(0,0,0,0.10);
+  --s3: 0px 4px 16px rgba(0,0,0,0.12);
+  --s4: 0px 8px 28px rgba(0,0,0,0.14);
+
+  /* Radii */
+  --r-sm: 6px;
+  --r: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-sheet: 20px;
+  --r-pill: 9999px;
+
+  /* Type */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Roboto, "Noto Sans KR", sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg-basement);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font-family: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* =============== App shell =============== */
+
+.app-root {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: var(--bg-basement);
+}
+
+.sidebar {
+  background: var(--bg);
+  border-right: 1px solid var(--stroke-subtle);
+  padding: 20px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 20px 12px;
+}
+.brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--carrot-600);
+  font-family: var(--font-sans);
+}
+
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 12px 6px 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background .1s;
+  position: relative;
+  user-select: none;
+  white-space: nowrap;
+}
+.nav-item > span:not(.badge-dot) {
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.nav-item:hover { background: var(--gray-100); }
+.nav-item.active {
+  background: var(--gray-100);
+  color: var(--fg);
+  font-weight: 600;
+}
+.nav-item .badge-dot {
+  margin-left: auto;
+  background: var(--carrot-600);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  min-width: 20px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--stroke-subtle);
+}
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  cursor: pointer;
+}
+.user-chip:hover { background: var(--gray-100); }
+.user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gray-200);
+  display: grid; place-items: center;
+  font-weight: 700; color: var(--fg-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.user-name { font-weight: 600; font-size: 13px; }
+.user-role { font-size: 11px; color: var(--fg-subtle); font-weight: 500; }
+
+/* =============== Main =============== */
+.main { min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--stroke-subtle);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search {
+  flex: 1;
+  max-width: 520px;
+  position: relative;
+}
+.search input {
+  width: 100%;
+  height: 40px;
+  background: var(--gray-100);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  padding: 0 14px 0 40px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s, background .15s;
+}
+.search input:focus {
+  background: var(--bg);
+  border-color: var(--stroke-neutral);
+}
+.search input::placeholder { color: var(--fg-placeholder); }
+.search .search-icon {
+  position: absolute;
+  left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-subtle);
+  pointer-events: none;
+}
+
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--r);
+  display: grid; place-items: center;
+  color: var(--fg-muted);
+  position: relative;
+}
+.icon-btn:hover { background: var(--gray-100); }
+.icon-btn .pip {
+  position: absolute; top: 8px; right: 8px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--carrot-600);
+  border: 2px solid var(--bg);
+}
+
+.content {
+  padding: 28px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 24px;
+}
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.page-sub {
+  font-size: 13px;
+  color: var(--fg-subtle);
+  margin-top: 4px;
+}
+
+/* =============== Buttons =============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background .12s, color .12s, border-color .12s;
+  white-space: nowrap;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-primary { background: var(--carrot-600); color: #fff; }
+.btn-primary:hover { background: var(--carrot-700); }
+.btn-primary:disabled { background: var(--gray-200); color: #d1d3d8; cursor: not-allowed; }
+.btn-neutral { background: var(--gray-200); color: var(--fg); }
+.btn-neutral:hover { background: var(--gray-300); }
+.btn-outline {
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--stroke-neutral);
+}
+.btn-outline:hover { background: var(--gray-100); }
+.btn-ghost { color: var(--fg-muted); }
+.btn-ghost:hover { background: var(--gray-100); }
+.btn-critical { background: var(--red-700); color: #fff; }
+.btn-lg { height: 48px; padding: 0 20px; font-size: 15px; border-radius: var(--r); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.btn-full { width: 100%; }
+
+/* =============== Chips =============== */
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--gray-200);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  transition: background .1s, color .1s, border-color .1s;
+  cursor: pointer;
+}
+.chip:hover { background: var(--gray-300); }
+.chip.selected {
+  background: var(--gray-1000);
+  color: #fff;
+}
+.chip svg { width: 14px; height: 14px; }
+
+/* =============== Badges / Status =============== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+}
+.badge.neutral { background: var(--gray-200); color: var(--fg-muted); }
+.badge.brand { background: var(--carrot-100); color: var(--carrot-800); }
+.badge.info { background: #e7f0fe; color: var(--blue-700); }
+.badge.positive { background: #e4f6ef; color: var(--green-700); }
+.badge.warning { background: #fbf2de; color: var(--yellow-700); }
+.badge.critical { background: #feecec; color: var(--red-700); }
+
+/* =============== Cards =============== */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-md);
+}
+.card-pad { padding: 20px; }
+
+/* =============== Product grid =============== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+.filter-bar .filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding-right: 4px;
+}
+.filter-bar .divider-v {
+  width: 1px; height: 20px;
+  background: var(--stroke-subtle);
+}
+.filter-bar .spacer { flex: 1; }
+
+.meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--fg-subtle);
+  margin-bottom: 14px;
+}
+.meta-strip strong { color: var(--fg); font-weight: 600; }
+.meta-strip .sep { color: var(--gray-400); }
+.meta-strip .meta-spacer { flex: 1; }
+
+/* Sort button — hugs content, consistent gap */
+.sort-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 4px 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sort-button:hover { color: var(--primary); }
+
+/* Desktop popover */
+.sort-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 140px;
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 4px;
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .12s, transform .12s;
+}
+.sort-popover.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.sort-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+.sort-popover-item:hover { background: var(--bg-fill); }
+.sort-popover-item.selected { color: var(--primary); font-weight: 600; }
+.sort-popover-scrim {
+  position: fixed; inset: 0;
+  z-index: 40;
+}
+
+/* Bottom sheet — mobile only (hidden on desktop) */
+.bottom-sheet-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.bottom-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+.bottom-sheet {
+  display: none;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  z-index: 201;
+  transform: translateY(100%);
+  transition: transform .25s cubic-bezier(0.32, 0.72, 0, 1);
+  padding: 8px 0 max(20px, env(safe-area-inset-bottom)) 0;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.12);
+}
+.bottom-sheet.open { transform: translateY(0); }
+.bottom-sheet-handle {
+  width: 36px; height: 4px;
+  background: var(--gray-300);
+  border-radius: 2px;
+  margin: 4px auto 8px;
+}
+.bottom-sheet-title {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 20px 12px;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+.bottom-sheet-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+.bottom-sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+.bottom-sheet-item:hover { background: var(--bg-fill); }
+.bottom-sheet-item.selected {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.product-card {
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: box-shadow .15s, transform .15s, border-color .15s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  box-shadow: var(--s2);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+.product-thumb {
+  aspect-ratio: 1 / 1;
+  position: relative;
+  background: var(--gray-100);
+  overflow: hidden;
+}
+.product-thumb::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 70%, rgba(0,0,0,0.04));
+  pointer-events: none;
+}
+.product-stock-tag {
+  position: absolute;
+  top: 10px; left: 10px;
+}
+.product-save {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  color: var(--fg-muted);
+  transition: color .1s, background .1s;
+}
+.product-save:hover { background: #fff; color: var(--carrot-600); }
+.product-save.saved { color: var(--carrot-600); }
+.product-pkg-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.product-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.product-meta {
+  font-size: 12px;
+  color: var(--fg-subtle);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.product-meta .dot { width: 2px; height: 2px; border-radius: 50%; background: currentColor; }
+.product-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-specs {
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 6px;
+  padding: 6px 0;
+}
+.product-specs .spec {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--gray-100);
+}
+.product-price-block {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--stroke-subtle);
+}
+.price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.price-main {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--carrot-700);
+}
+.price-unit {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-subtle);
+  margin-left: 2px;
+}
+.price-was {
+  font-size: 12px;
+  color: var(--fg-subtle);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Placeholder illustration inside thumbnail */
+.beer-illus {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* =============== Tables =============== */
+.data-table {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.data-table table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--stroke-subtle);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--stroke-subtle);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.data-table td .cell-strong,
+.data-table td .cell-muted {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 260px;
+}
+.data-table .badge { white-space: nowrap; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr.row-click { cursor: pointer; }
+.data-table tr.row-click:hover td { background: var(--gray-50); }
+.cell-strong { font-weight: 600; color: var(--fg); }
+.cell-muted { color: var(--fg-subtle); font-size: 12px; }
+.cell-num { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* =============== Stat cards =============== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat {
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.stat-delta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-delta.up { color: var(--green-700); }
+.stat-delta.down { color: var(--red-700); }
+
+/* =============== Slide-over / sheet =============== */
+.sheet-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.sheet-overlay.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed;
+  top: 0; right: 0;
+  height: 100vh;
+  width: min(520px, 100vw);
+  background: var(--bg);
+  box-shadow: var(--s4);
+  z-index: 101;
+  transform: translateX(100%);
+  transition: transform .25s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+.sheet.open { transform: translateX(0); }
+.sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+.sheet-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.sheet-sub { font-size: 12px; color: var(--fg-subtle); font-weight: 500; }
+.sheet-body { flex: 1; overflow-y: auto; padding: 20px; }
+.sheet-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--stroke-subtle);
+  display: flex; gap: 8px;
+  background: var(--bg);
+}
+
+/* =============== Cart drawer =============== */
+.cart-line {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke-subtle);
+  align-items: center;
+}
+.cart-line:last-child { border-bottom: none; }
+.cart-thumb {
+  width: 56px; height: 56px;
+  background: var(--gray-100);
+  border-radius: var(--r);
+  position: relative;
+  overflow: hidden;
+}
+.cart-name { font-weight: 600; font-size: 13px; line-height: 1.3; }
+.cart-meta { font-size: 11px; color: var(--fg-subtle); margin-top: 2px; }
+.cart-price { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--stroke-neutral);
+  border-radius: var(--r);
+  overflow: hidden;
+  height: 28px;
+}
+.qty-stepper button {
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  color: var(--fg-muted);
+}
+.qty-stepper button:hover { background: var(--gray-100); }
+.qty-stepper .qty {
+  min-width: 34px; text-align: center;
+  font-size: 13px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.summary-row.total {
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--stroke-subtle);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.summary-row .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* =============== Toast =============== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--gray-1000);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--s3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 200;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success svg { color: #6ee7b7; }
+.toast.info svg { color: #93c5fd; }
+
+/* =============== Tweaks panel =============== */
+.tweaks-panel {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 300px;
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: var(--s4);
+  z-index: 300;
+  overflow: hidden;
+  display: none;
+}
+.tweaks-panel.open { display: block; }
+.tweaks-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--stroke-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tweaks-head h4 { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+.tweaks-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; max-height: 60vh; overflow-y: auto; }
+.tweak-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.seg {
+  display: flex;
+  background: var(--gray-100);
+  border-radius: var(--r);
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  flex: 1;
+  height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  border-radius: 6px;
+  transition: background .1s, color .1s;
+}
+.seg button.on {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--s1);
+}
+
+/* =============== Order detail page sections =============== */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 10px;
+  column-gap: 12px;
+  font-size: 13px;
+}
+.kv-grid .k { color: var(--fg-subtle); font-weight: 500; }
+.kv-grid .v { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+
+/* =============== Status timeline =============== */
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 4px 10px 4px;
+  position: relative;
+}
+.timeline-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.timeline-step .dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--fg-subtle);
+  display: grid; place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid var(--bg);
+  transition: background .2s, color .2s;
+}
+.timeline-step.done .dot { background: var(--carrot-600); color: white; }
+.timeline-step.active .dot {
+  background: var(--carrot-600); color: white;
+  box-shadow: 0 0 0 4px var(--carrot-100);
+}
+.timeline-step.active .dot {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--carrot-100); }
+  50% { box-shadow: 0 0 0 8px rgba(249,115,22,0.12); }
+}
+.timeline-step .label {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+.timeline-step.done .label, .timeline-step.active .label { color: var(--fg); }
+.timeline-step .ts {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-bar {
+  position: absolute;
+  top: 33px; left: 8%; right: 8%;
+  height: 2px;
+  background: var(--gray-200);
+  z-index: 0;
+  border-radius: 2px;
+}
+.timeline-bar-fill {
+  height: 100%;
+  background: var(--carrot-600);
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+
+/* =============== Detail hero =============== */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+.detail-hero {
+  aspect-ratio: 1/1;
+  background: var(--gray-100);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--stroke-subtle);
+}
+.detail-thumbrow {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.detail-thumbrow .t {
+  width: 64px; height: 64px;
+  border-radius: var(--r);
+  background: var(--gray-100);
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.detail-thumbrow .t.sel { border-color: var(--carrot-600); }
+
+.detail-info h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.price-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px 18px;
+  background: var(--gray-50);
+  border-radius: var(--r-md);
+  border: 1px solid var(--stroke-subtle);
+}
+.price-hero .main {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.price-hero .per {
+  font-size: 13px;
+  color: var(--fg-subtle);
+  font-weight: 500;
+}
+.price-hero .tier {
+  margin-left: auto;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  margin-top: 18px;
+}
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--stroke-subtle);
+}
+.spec-item:nth-child(1),
+.spec-item:nth-child(2) { border-top: 1px solid var(--stroke-subtle); }
+.spec-item .sl { font-size: 11px; color: var(--fg-subtle); font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
+.spec-item .sv { font-size: 14px; font-weight: 600; color: var(--fg); }
+
+/* role switch / stepper in details */
+.qty-stepper.lg button { width: 40px; height: 40px; }
+.qty-stepper.lg { height: 40px; }
+.qty-stepper.lg .qty { min-width: 48px; font-size: 14px; }
+
+.detail-actions {
+  display: flex; gap: 10px;
+  margin-top: 18px;
+}
+
+/* role badge */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--carrot-100);
+  color: var(--carrot-800);
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Utility */
+.row { display: flex; gap: 12px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.spacer { flex: 1; }
+.muted { color: var(--fg-subtle); }
+.divider { height: 1px; background: var(--stroke-subtle); margin: 16px 0; }
+.scroll-x { overflow-x: auto; }
+
+/* hide scrollbar niceness */
+.scroll-x::-webkit-scrollbar { height: 6px; }
+.scroll-x::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+/* =============== Mobile bottom nav =============== */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 64px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--stroke-subtle);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.mobile-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 64px;
+}
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--fg-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.mobile-nav-item.active { color: var(--carrot-600); }
+.mobile-nav-item .pip {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 14px);
+  min-width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--carrot-600);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid; place-items: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+}
+
+/* =============== Mobile topbar (back | centered title | actions) =============== */
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--stroke-subtle);
+  padding: 8px 8px;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+}
+.mobile-topbar .mb-side-spacer { display: block; width: 40px; height: 40px; flex-shrink: 0; }
+.mobile-topbar .mb-back { width: 40px; height: 40px; flex-shrink: 0; }
+.mobile-topbar .mb-title {
+  flex: 1;
+  text-align: center;
+  font-size: 16px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--fg);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.mobile-topbar .mb-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.mobile-topbar .mb-actions .icon-btn { width: 40px; height: 40px; }
+.mobile-search {
+  display: none;
+  position: sticky;
+  top: 56px;
+  z-index: 19;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--stroke-subtle);
+  padding: 10px 14px;
+}
+.mobile-search .search { max-width: none; flex: 1; }
+
+/* =============== Mobile product list (list-style) =============== */
+.m-list { display: none; }
+.m-product-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke-subtle);
+  cursor: pointer;
+}
+.m-product-row .m-thumb {
+  width: 80px; height: 80px;
+  border-radius: var(--r);
+  background: var(--gray-100);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.m-product-row .m-body { min-width: 0; }
+.m-product-row .m-title {
+  font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  line-height: 1.35;
+}
+.m-product-row .m-meta {
+  font-size: 11px; color: var(--fg-subtle); margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.m-product-row .m-pricerow {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 6px;
+}
+.m-product-row .m-price {
+  font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.m-product-row .m-add {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--gray-100);
+  display: grid; place-items: center;
+  color: var(--fg);
+}
+
+/* =============== Mobile: order card (replaces table row) =============== */
+.m-orders { display: none; }
+.m-order-card {
+  background: var(--bg);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--r-md);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.m-order-card .row-1 {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.m-order-card .m-onum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-subtle);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.m-order-card .m-oname {
+  font-weight: 600; font-size: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.m-order-card .m-ometa {
+  font-size: 12px; color: var(--fg-subtle); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.m-order-card .m-obottom {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--stroke-subtle);
+  gap: 8px;
+}
+.m-order-card .m-oprice {
+  font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tablet: horizontal scroll on data table to prevent wrap */
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .data-table { overflow-x: auto; }
+  .data-table table { min-width: 900px; }
+}
+
+/* =============== Mobile =============== */
+@media (max-width: 1000px) {
+  .bottom-sheet-backdrop { display: block; }
+  .bottom-sheet { display: block; }
+  .sort-popover { display: none; }
+  .sort-popover-scrim { display: none; }
+  .app-root { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .content { padding: 14px 14px 90px 14px; }
+  .topbar { display: none; }
+  .mobile-topbar { display: flex; }
+  .mobile-search { display: block; }
+  .mobile-nav { display: block; }
+
+  /* Page headings never wrap; ellipsis on overflow */
+  .page-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .page-title {
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .page-sub { font-size: 12px; }
+  .page-head .row { flex-wrap: nowrap; flex-shrink: 0; }
+  .page-head .btn { font-size: 12px; padding: 8px 10px; }
+
+  /* Filter bar becomes a stacked scroller */
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 10px;
+  }
+  .filter-bar .filter-label { display: none; }
+  .filter-bar .divider-v { display: none; }
+  .filter-bar .chip-scroll {
+    position: relative;
+    margin: 0 -12px;
+  }
+  .filter-bar .chip-scroll::before,
+  .filter-bar .chip-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 24px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .filter-bar .chip-scroll::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg), rgba(255,255,255,0));
+  }
+  .filter-bar .chip-scroll::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg), rgba(255,255,255,0));
+  }
+  .filter-bar .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 12px 2px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-bar .chip-row::-webkit-scrollbar { display: none; }
+  .filter-bar .chip { flex-shrink: 0; white-space: nowrap; }
+  .filter-bar select { width: 100%; }
+
+  /* meta-strip: title + sort */
+  .meta-strip {
+    white-space: nowrap;
+    margin-bottom: 10px;
+  }
+
+  /* Stat row: horizontal scroll, nowrap */
+  .stat-row {
+    grid-template-columns: none;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    margin: 0 -14px 14px -14px;
+    padding: 2px 14px;
+    scrollbar-width: none;
+  }
+  .stat-row::-webkit-scrollbar { display: none; }
+  .stat {
+    flex: 0 0 180px;
+    padding: 14px 16px;
+  }
+  .stat-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat-value { font-size: 22px; white-space: nowrap; }
+  .stat-delta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Hide product grid on mobile — show list instead */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .product-card .product-name { font-size: 13px; }
+  .product-card .product-body { padding: 10px; gap: 4px; }
+  .product-card .price-main { font-size: 14px; }
+  .product-card .product-meta { font-size: 11px; }
+  .product-card .product-specs .spec { padding: 2px 5px; font-size: 11px; }
+  .product-card .product-price-block { padding-top: 8px; }
+  .product-card .product-price-block .btn-sm { padding: 0 8px; height: 28px; }
+  .m-list { display: none !important; }
+
+  /* Data table → hidden, replaced by cards */
+  .data-table { display: none; }
+  .m-orders { display: block; }
+
+  /* Order detail: stack and shrink */
+  .content > div > div[style*="grid-template-columns: 1.4fr 1fr"],
+  .content > div > div[style*="grid-template-columns: 1.3fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Timeline: horizontal scroll */
+  .timeline {
+    overflow-x: auto;
+    padding: 18px 4px 8px 4px;
+    scrollbar-width: none;
+  }
+  .timeline::-webkit-scrollbar { display: none; }
+  .timeline-step { flex: 0 0 80px; }
+  .timeline-step .label { font-size: 11px; }
+
+  /* KV grid: tighter, but keep nowrap for values */
+  .kv-grid { grid-template-columns: 110px 1fr; column-gap: 10px; }
+  .kv-grid .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Sheet full-screen on mobile */
+  .sheet { width: 100vw; }
+
+  /* Detail hero: smaller */
+  .detail-hero { aspect-ratio: 4/3; }
+  .detail-info h1 { font-size: 22px; }
+  .price-hero { flex-direction: column; align-items: stretch; gap: 8px; }
+  .price-hero .tier { margin-left: 0; }
+  .spec-grid { gap: 6px 12px; }
+
+  /* Cart line keeps nowrap */
+  .cart-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Sheet footer: wrap-safe */
+  .sheet-footer { flex-wrap: wrap; gap: 8px; }
+  .sheet-footer .btn-lg { height: 44px; font-size: 14px; }
+
+  /* Tweaks panel: bottom sheet style */
+  .tweaks-panel {
+    width: calc(100vw - 24px);
+    right: 12px; bottom: 80px;
+  }
+
+  /* Buttons — ellipsis */
+  .btn { max-width: 100%; }
+
+  /* role pill keep nowrap */
+  .role-pill { white-space: nowrap; }
+
+  /* Seller order rows: stack */
+  .card > div[style*="grid-template-columns: 1fr auto auto"] {
+    grid-template-columns: 1fr auto !important;
+    row-gap: 8px !important;
+  }
+  .card > div[style*="grid-template-columns: 1fr auto auto"] > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .content { padding: 12px 12px 90px 12px; }
+  .page-title { font-size: 18px; }
+  .mobile-nav-item { font-size: 9px; }
+  .timeline-step { flex: 0 0 72px; }
+  .timeline-step .ts { display: none; }
+  .detail-thumbrow .t { width: 56px; height: 56px; }
+}
+
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>
+// Beerstacks — sample data (Korean B2B beer wholesale)
+
+window.BEER_CATEGORIES = [
+  { id: 'all', label: '전체' },
+  { id: 'lager', label: '라거' },
+  { id: 'ipa', label: 'IPA' },
+  { id: 'stout', label: '스타우트' },
+  { id: 'wheat', label: '밀맥주' },
+  { id: 'ale', label: '에일' },
+  { id: 'import', label: '수입맥주' },
+  { id: 'craft', label: '수제맥주' },
+  { id: 'zero', label: '무알콜' },
+];
+
+// Colors for placeholder illustrations
+const bottleColors = {
+  amber: { body: '#c77a2a', foam: '#f3dcb0', label: '#1a1c20', accent: '#f9c674' },
+  gold:  { body: '#e2a63b', foam: '#f8e6b8', label: '#1a1c20', accent: '#ffd779' },
+  dark:  { body: '#3e2a1c', foam: '#e8d5b0', label: '#f4c35a', accent: '#7a4e2a' },
+  pale:  { body: '#f0c870', foam: '#fff1c8', label: '#1a1c20', accent: '#e2a63b' },
+  red:   { body: '#a33121', foam: '#f0d5b8', label: '#f5e2b5', accent: '#d75a3e' },
+  green: { body: '#2d5a3a', foam: '#e8e0bb', label: '#fff', accent: '#6ea880' },
+  wheat: { body: '#eccf85', foam: '#fff6d6', label: '#1a1c20', accent: '#c89a44' },
+};
+
+window.BEER_STYLES = bottleColors;
+
+window.BEER_PRODUCTS = [
+  {
+    id: 'BS-10031',
+    code: 'BS-10031',
+    sellerCode: 'SE-012',
+    seller: '한강맥주',
+    name: '한강 페일 에일 330ml',
+    category: 'ale', cat: '에일',
+    maker: '한강브루잉',
+    origin: '대한민국',
+    abv: 5.0, vol: 330,
+    boxUnit: 24, pkg: '병',
+    stock: 412, wholesalePrice: 2800,
+    style: 'amber',
+    rating: 4.6, reviews: 182,
+    tags: ['베스트셀러'],
+    desc: '서울 성수동 브루어리에서 생산. 시트러스 홉 향과 깔끔한 피니시가 특징.',
+  },
+  {
+    id: 'BS-10032', code: 'BS-10032', sellerCode: 'SE-012',
+    seller: '한강맥주', name: '한강 IPA 500ml',
+    category: 'ipa', cat: 'IPA',
+    maker: '한강브루잉', origin: '대한민국',
+    abv: 6.5, vol: 500, boxUnit: 20, pkg: '병',
+    stock: 248, wholesalePrice: 3400,
+    style: 'gold',
+    rating: 4.8, reviews: 241,
+    tags: ['신상'],
+  },
+  {
+    id: 'BS-20114', code: 'BS-20114', sellerCode: 'SE-004',
+    seller: '바바리아수입',
+    name: '바이스비어 헤페 500ml',
+    category: 'wheat', cat: '밀맥주',
+    maker: 'Weihenstephan', origin: '독일',
+    abv: 5.4, vol: 500, boxUnit: 20, pkg: '병',
+    stock: 88, wholesalePrice: 4200,
+    style: 'wheat',
+    rating: 4.7, reviews: 96,
+  },
+  {
+    id: 'BS-20118', code: 'BS-20118', sellerCode: 'SE-004',
+    seller: '바바리아수입',
+    name: '필스너 우르켈 330ml',
+    category: 'lager', cat: '라거',
+    maker: 'Plzeňský Prazdroj', origin: '체코',
+    abv: 4.4, vol: 330, boxUnit: 24, pkg: '병',
+    stock: 320, wholesalePrice: 2600,
+    style: 'gold',
+    rating: 4.5, reviews: 312,
+  },
+  {
+    id: 'BS-30091', code: 'BS-30091', sellerCode: 'SE-021',
+    seller: '제주브루펍',
+    name: '제주 위트 에일 355ml',
+    category: 'wheat', cat: '밀맥주',
+    maker: '제주맥주', origin: '대한민국',
+    abv: 5.3, vol: 355, boxUnit: 24, pkg: '캔',
+    stock: 560, wholesalePrice: 2500,
+    style: 'pale',
+    rating: 4.4, reviews: 420,
+    tags: ['국산'],
+  },
+  {
+    id: 'BS-30092', code: 'BS-30092', sellerCode: 'SE-021',
+    seller: '제주브루펍',
+    name: '제주 펠롱 에일 355ml',
+    category: 'ale', cat: '에일',
+    maker: '제주맥주', origin: '대한민국',
+    abv: 5.2, vol: 355, boxUnit: 24, pkg: '캔',
+    stock: 180, wholesalePrice: 2700,
+    style: 'amber',
+    rating: 4.3, reviews: 188,
+  },
+  {
+    id: 'BS-40205', code: 'BS-40205', sellerCode: 'SE-007',
+    seller: '아일랜드트레이드',
+    name: '기네스 드래프트 440ml',
+    category: 'stout', cat: '스타우트',
+    maker: 'Guinness', origin: '아일랜드',
+    abv: 4.2, vol: 440, boxUnit: 24, pkg: '케그',
+    stock: 156, wholesalePrice: 3800,
+    style: 'dark',
+    rating: 4.9, reviews: 540,
+    tags: ['베스트셀러'],
+  },
+  {
+    id: 'BS-40208', code: 'BS-40208', sellerCode: 'SE-007',
+    seller: '아일랜드트레이드',
+    name: '맥파이 포터 500ml',
+    category: 'stout', cat: '스타우트',
+    maker: 'Magpie Brewing', origin: '대한민국',
+    abv: 5.6, vol: 500, boxUnit: 20, pkg: '병',
+    stock: 42, wholesalePrice: 3600,
+    style: 'dark',
+    rating: 4.6, reviews: 124,
+    tags: ['품절임박'],
+  },
+  {
+    id: 'BS-50311', code: 'BS-50311', sellerCode: 'SE-033',
+    seller: '벨지안임포터',
+    name: '스텔라 아르투아 330ml',
+    category: 'lager', cat: '라거',
+    maker: 'AB InBev', origin: '벨기에',
+    abv: 5.0, vol: 330, boxUnit: 24, pkg: '병',
+    stock: 780, wholesalePrice: 2400,
+    style: 'gold',
+    rating: 4.2, reviews: 890,
+  },
+  {
+    id: 'BS-50317', code: 'BS-50317', sellerCode: 'SE-033',
+    seller: '벨지안임포터',
+    name: '호가든 화이트 330ml',
+    category: 'wheat', cat: '밀맥주',
+    maker: 'AB InBev', origin: '벨기에',
+    abv: 4.9, vol: 330, boxUnit: 24, pkg: '병',
+    stock: 612, wholesalePrice: 2550,
+    style: 'pale',
+    rating: 4.4, reviews: 702,
+  },
+  {
+    id: 'BS-60402', code: 'BS-60402', sellerCode: 'SE-019',
+    seller: '플래티넘크래프트',
+    name: '플래티넘 블루 웨일 IPA 500ml',
+    category: 'ipa', cat: 'IPA',
+    maker: '플래티넘크래프트', origin: '대한민국',
+    abv: 7.0, vol: 500, boxUnit: 20, pkg: '병',
+    stock: 96, wholesalePrice: 3900,
+    style: 'amber',
+    rating: 4.7, reviews: 86,
+    tags: ['한정'],
+  },
+  {
+    id: 'BS-60403', code: 'BS-60403', sellerCode: 'SE-019',
+    seller: '플래티넘크래프트',
+    name: '플래티넘 레드 에일 500ml',
+    category: 'ale', cat: '에일',
+    maker: '플래티넘크래프트', origin: '대한민국',
+    abv: 5.8, vol: 500, boxUnit: 20, pkg: '병',
+    stock: 74, wholesalePrice: 3500,
+    style: 'red',
+    rating: 4.5, reviews: 62,
+  },
+];
+
+window.SAMPLE_ORDERS = [
+  {
+    id: 'ORD-2026-04-1842',
+    date: '2026-04-16 14:22',
+    buyer: '신촌마트 (소매점)',
+    seller: '한강맥주',
+    items: [
+      { code: 'BS-10031', name: '한강 페일 에일 330ml', qty: 4, unit: '박스', price: 2800 * 1.15 * 24 },
+      { code: 'BS-10032', name: '한강 IPA 500ml', qty: 2, unit: '박스', price: 3400 * 1.15 * 20 },
+    ],
+    total: 2800 * 1.15 * 24 * 4 + 3400 * 1.15 * 20 * 2,
+    status: '배송완료',
+    statusIdx: 3,
+    addr: '서울특별시 서대문구 연세로 14, 1층 신촌마트',
+    pg: 'NICE 에스크로 / 계좌이체',
+  },
+  {
+    id: 'ORD-2026-04-1839',
+    date: '2026-04-16 11:08',
+    buyer: '홍대주류도매 (도매점)',
+    seller: '바바리아수입',
+    items: [
+      { code: 'BS-20114', name: '바이스비어 헤페 500ml', qty: 8, unit: '박스', price: 4200 * 20 },
+    ],
+    total: 4200 * 20 * 8,
+    status: '출고처리',
+    statusIdx: 2,
+    addr: '서울특별시 마포구 양화로 128',
+    pg: 'NICE 에스크로',
+  },
+  {
+    id: 'ORD-2026-04-1835',
+    date: '2026-04-15 17:41',
+    buyer: '판교보틀샵 (소매점)',
+    seller: '플래티넘크래프트',
+    items: [
+      { code: 'BS-60402', name: '플래티넘 블루 웨일 IPA 500ml', qty: 3, unit: '박스', price: 3900 * 1.15 * 20 },
+      { code: 'BS-60403', name: '플래티넘 레드 에일 500ml', qty: 2, unit: '박스', price: 3500 * 1.15 * 20 },
+    ],
+    total: 3900 * 1.15 * 20 * 3 + 3500 * 1.15 * 20 * 2,
+    status: '수령완료',
+    statusIdx: 4,
+    addr: '경기도 성남시 분당구 판교역로 166',
+    pg: 'NICE 에스크로',
+  },
+  {
+    id: 'ORD-2026-04-1830',
+    date: '2026-04-15 10:16',
+    buyer: '강남주류유통 (도매점)',
+    seller: '아일랜드트레이드',
+    items: [
+      { code: 'BS-40205', name: '기네스 드래프트 440ml', qty: 12, unit: '박스', price: 3800 * 24 },
+    ],
+    total: 3800 * 24 * 12,
+    status: '판매사확인',
+    statusIdx: 1,
+    addr: '서울특별시 강남구 테헤란로 142',
+    pg: 'NICE 에스크로',
+  },
+  {
+    id: 'ORD-2026-04-1826',
+    date: '2026-04-14 20:33',
+    buyer: '부산맥주마켓 (소매점)',
+    seller: '제주브루펍',
+    items: [
+      { code: 'BS-30091', name: '제주 위트 에일 355ml', qty: 6, unit: '박스', price: 2500 * 1.15 * 24 },
+    ],
+    total: 2500 * 1.15 * 24 * 6,
+    status: '결제완료',
+    statusIdx: 0,
+    addr: '부산광역시 해운대구 마린시티로 33',
+    pg: 'NICE 에스크로',
+  },
+];
+
+window.ORDER_STATUSES = ['결제완료', '판매사확인', '출고처리', '배송완료', '수령완료'];
+
+window.formatWon = function(n) {
+  return '₩' + Math.round(n).toLocaleString('ko-KR');
+};
+
+</script>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair; background-color: rgb(255, 255, 255);">
+<div id="root"></div>
+
+
+<div class="toast" id="toast"></div>
+
+<script type="text/babel" src="icons.jsx" data-plugins="transform-react-jsx-source" data-filename="icons.jsx"></script>
+<script type="text/babel" src="bottle.jsx" data-plugins="transform-react-jsx-source" data-filename="bottle.jsx"></script>
+<script type="text/babel" src="catalog.jsx" data-plugins="transform-react-jsx-source" data-filename="catalog.jsx"></script>
+<script type="text/babel" src="sheets.jsx" data-plugins="transform-react-jsx-source" data-filename="sheets.jsx"></script>
+<script type="text/babel" src="orders.jsx" data-plugins="transform-react-jsx-source" data-filename="orders.jsx"></script>
+<script type="text/babel" src="auth.jsx" data-plugins="transform-react-jsx-source" data-filename="auth.jsx"></script>
+<script type="text/babel" src="checkout.jsx" data-plugins="transform-react-jsx-source" data-filename="checkout.jsx"></script>
+<script type="text/babel" src="seller_screens.jsx" data-plugins="transform-react-jsx-source" data-filename="seller_screens.jsx"></script>
+<script type="text/babel" src="admin.jsx" data-plugins="transform-react-jsx-source" data-filename="admin.jsx"></script>
+
+<script type="text/babel" data-plugins="transform-react-jsx-source" data-filename="inline-5">
+
+
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "role": "seller",
+  "density": "cozy",
+  "showPriceComparison": true
+}/*EDITMODE-END*/;
+
+const { useState, useEffect, useMemo, useRef } = React;
+
+function showToast(msg, kind = 'success') {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<span style="display:inline-flex">${kind === 'success' ?
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' :
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'}</span><span>${msg}</span>`;
+  el.className = `toast show ${kind}`;
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => {el.className = `toast ${kind}`;}, 2200);
+}
+
+function App() {
+  const [role, setRole] = useState(TWEAKS.role || 'buyer_retail');
+  const [density, setDensity] = useState(TWEAKS.density || 'cozy');
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [editModeActive, setEditModeActive] = useState(false);
+
+  const [view, setView] = useState('sellerOrderDetail'); // onboarding | login | signup | catalog | orders | orderDetail | checkout | orderComplete | seller | sellerOrderDetail | sellerProducts | sellerInventory | sellerSettlement | admin | adminUsers | adminBulkUpload | adminMonitor | adminAccountEdit
+  const [selected, setSelected] = useState(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [currentOrder, setCurrentOrder] = useState(window.SAMPLE_ORDERS[0]);
+  const [completedOrder, setCompletedOrder] = useState(null);
+  const [editingUser, setEditingUser] = useState(null);
+  const [search, setSearch] = useState('');
+  const [saved, setSaved] = useState(new Set(['BS-10031', 'BS-40205']));
+
+  const [cart, setCart] = useState([
+  { ...window.BEER_PRODUCTS[0], qty: 2 },
+  { ...window.BEER_PRODUCTS[6], qty: 1 }]
+  );
+
+  const [orders, setOrders] = useState(window.SAMPLE_ORDERS);
+
+  // Edit mode listener
+  useEffect(() => {
+    const handler = (e) => {
+      if (!e.data || !e.data.type) return;
+      if (e.data.type === '__activate_edit_mode') setEditModeActive(true);
+      if (e.data.type === '__deactivate_edit_mode') {setEditModeActive(false);setTweaksOpen(false);}
+    };
+    window.addEventListener('message', handler);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  useEffect(() => {
+    if (editModeActive) setTweaksOpen(true);
+  }, [editModeActive]);
+
+  const persistTweak = (k, v) => {
+    try {window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [k]: v } }, '*');} catch {}
+  };
+
+  // Auto-switch view when role changes
+  useEffect(() => {
+    if (role === 'seller' && !['seller','sellerOrderDetail','sellerProducts','sellerInventory','sellerSettlement'].includes(view)) setView('seller');
+    if (role === 'admin' && !['admin','adminUsers','adminBulkUpload','adminMonitor','adminAccountEdit'].includes(view)) setView('adminUsers');
+    if (role !== 'seller' && role !== 'admin' && ['seller','sellerOrderDetail','sellerProducts','sellerInventory','sellerSettlement','admin','adminUsers','adminBulkUpload','adminMonitor','adminAccountEdit'].includes(view)) setView('catalog');
+  }, [role]);
+
+  const toggleSave = (id) => {
+    setSaved((s) => {
+      const n = new Set(s);
+      if (n.has(id)) {n.delete(id);showToast('관심 상품에서 제거', 'info');} else
+      {n.add(id);showToast('관심 상품에 추가', 'success');}
+      return n;
+    });
+  };
+
+  const addToCart = (product, qty = 1) => {
+    setCart((c) => {
+      const i = c.findIndex((x) => x.id === product.id);
+      if (i >= 0) {
+        const n = [...c];n[i] = { ...n[i], qty: n[i].qty + qty };return n;
+      }
+      return [...c, { ...product, qty }];
+    });
+    showToast(`${product.name} ${qty}박스 담았어요`);
+  };
+
+  const inc = (id) => setCart((c) => c.map((x) => x.id === id ? { ...x, qty: x.qty + 1 } : x));
+  const dec = (id) => setCart((c) => c.map((x) => x.id === id ? { ...x, qty: Math.max(1, x.qty - 1) } : x));
+  const remove = (id) => setCart((c) => c.filter((x) => x.id !== id));
+
+  const openProduct = (p) => {setSelected(p);setSheetOpen(true);};
+  const closeSheet = () => setSheetOpen(false);
+
+  const checkout = () => {
+    const newOrder = {
+      id: `ORD-2026-04-${1850 + Math.floor(Math.random() * 99)}`,
+      date: '2026-04-18 ' + new Date().toTimeString().slice(0, 5),
+      buyer: '신촌마트 (소매점)',
+      seller: cart[0]?.seller || '—',
+      items: cart.map((c) => ({
+        code: c.code, name: c.name, qty: c.qty, unit: '박스',
+        price: (role === 'buyer_retail' ? c.wholesalePrice * 1.15 : c.wholesalePrice) * c.boxUnit
+      })),
+      total: cart.reduce((s, c) => s + (role === 'buyer_retail' ? c.wholesalePrice * 1.15 : c.wholesalePrice) * c.boxUnit * c.qty, 0) * 1.1,
+      status: '결제완료', statusIdx: 0,
+      addr: '서울특별시 서대문구 연세로 14, 1층 신촌마트',
+      pg: 'NICE 에스크로 / 계좌이체'
+    };
+    setOrders((o) => [newOrder, ...o]);
+    setCompletedOrder(newOrder);
+    setCart([]);
+    setCartOpen(false);
+    setView('orderComplete');
+    showToast('결제 완료 · 판매사에 알림톡이 발송되었습니다');
+  };
+
+  const onOpenOrder = (o) => {setCurrentOrder(o);setView('orderDetail');};
+  const confirmReceipt = (id) => {
+    setOrders((os) => os.map((o) => o.id === id ? { ...o, status: '수령완료', statusIdx: 4 } : o));
+    setCurrentOrder((o) => o && o.id === id ? { ...o, status: '수령완료', statusIdx: 4 } : o);
+    showToast('수령 확인이 완료되었습니다. 정산이 진행됩니다.');
+  };
+
+  const reorder = (o) => {
+    const toAdd = o.items.map((it) => {
+      const full = window.BEER_PRODUCTS.find((p) => p.code === it.code) || window.BEER_PRODUCTS[0];
+      return { ...full, qty: it.qty };
+    });
+    setCart((c) => {
+      const m = new Map(c.map((x) => [x.id, x]));
+      toAdd.forEach((x) => {
+        if (m.has(x.id)) m.get(x.id).qty += x.qty;else
+        m.set(x.id, x);
+      });
+      return Array.from(m.values());
+    });
+    setCartOpen(true);
+    showToast(`${o.items.length}개 상품을 장바구니에 담았습니다`);
+  };
+
+  const cartCount = cart.reduce((s, c) => s + c.qty, 0);
+
+  const NavItem = ({ icon, label, id, badge }) =>
+  <div className={`nav-item ${view === id ? 'active' : ''}`} onClick={() => setView(id)}>
+      {icon}
+      <span>{label}</span>
+      {badge > 0 && <span className="badge-dot" style={{ padding: "4px 0px" }}>{badge}</span>}
+    </div>;
+
+
+  const pageTitle = {
+    onboarding: 'beerstacks', login: '로그인', signup: '회원가입',
+    catalog: '상품 탐색', orders: '주문 내역', orderDetail: '주문 상세',
+    checkout: '결제', orderComplete: '주문 완료',
+    seller: '대시보드', sellerOrderDetail: '주문 처리',
+    sellerProducts: '내 상품', sellerInventory: '재고 현황', sellerSettlement: '정산',
+    adminUsers: '회원 관리', adminBulkUpload: '벌크 업로드',
+    adminMonitor: '연동 모니터링', adminAccountEdit: '계정 수정',
+  }[view] || 'beerstacks';
+
+  // Auth screens render without sidebar
+  const isAuth = ['onboarding','login','signup'].includes(view);
+  if (isAuth) return (
+    <div>
+      {view === 'onboarding' && <window.OnboardingScreen onSelect={v => {
+        if (v === 'login') { setView('login'); return; }
+        setView('signup');
+      }} />}
+      {view === 'login' && <window.LoginScreen onLogin={r => {
+        setRole(r === 'seller' ? 'seller' : r === 'admin' ? 'admin' : 'buyer_retail');
+        setView(r === 'seller' ? 'seller' : r === 'admin' ? 'adminUsers' : 'catalog');
+      }} onSignup={() => setView('signup')} />}
+      {view === 'signup' && <window.SignupScreen onSubmit={() => setView('login')} onBack={() => setView('onboarding')} />}
+    </div>
+  );
+
+  return (
+    <div className="app-root">
+      {/* Sidebar */}
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-name">beerstacks</div>
+        </div>
+
+        {role !== 'seller' && role !== 'admin' ?
+        <>
+            <div className="nav-group-label">구매사</div>
+            <NavItem icon={<IconHome size={18} />} label="상품 탐색" id="catalog" />
+            <NavItem icon={<IconReceipt size={18} />} label="주문 내역" id="orders" badge={orders.filter((o) => o.statusIdx === 3).length} />
+            <div className="nav-item" onClick={() => setCartOpen(true)}>
+              <IconCart size={18} />
+              <span>장바구니</span>
+              {cartCount > 0 && <span className="badge-dot">{cartCount}</span>}
+            </div>
+            <div className="nav-item"><IconHeart size={18} />관심 상품</div>
+            <div className="nav-item"><IconUsers size={18} />거래 판매사</div>
+          </> :
+        role === 'seller' ?
+        <>
+            <div className="nav-group-label">판매사</div>
+            <NavItem icon={<IconHome size={18} />} label="대시보드" id="seller" />
+            <NavItem icon={<IconPackage size={18} />} label="내 상품" id="sellerProducts" />
+            <NavItem icon={<IconBox size={18} />} label="재고 현황" id="sellerInventory" />
+            <div className="nav-item" onClick={() => { setCurrentOrder(orders[0]); setView('sellerOrderDetail'); }}>
+              <IconReceipt size={18} />
+              <span>주문 처리</span>
+              <span className="badge-dot">3</span>
+            </div>
+            <NavItem icon={<IconDollar size={18} />} label="정산" id="sellerSettlement" />
+          </> :
+        <>
+            <div className="nav-group-label">관리자</div>
+            <NavItem icon={<IconUsers size={18} />} label="회원 관리" id="adminUsers" />
+            <NavItem icon={<IconBox size={18} />} label="상품 벌크 업로드" id="adminBulkUpload" />
+            <NavItem icon={<IconAlertTriangle size={18} />} label="연동 모니터링" id="adminMonitor" />
+          </>
+        }
+
+        <div className="nav-group-label">계정</div>
+        <div className="nav-item"><IconSettings size={18} />설정</div>
+        <div className="nav-item"><IconLogOut size={18} />로그아웃</div>
+
+        <div className="sidebar-footer">
+          <div className="user-chip">
+            <div className="user-avatar">{role === 'seller' ? '한' : '신'}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="user-name">{role === 'seller' ? '한강맥주' : '신촌마트'}</div>
+            </div>
+            <IconChevronDown size={14} />
+          </div>
+        </div>
+      </aside>
+
+      {/* Main */}
+      <main className="main">
+        {/* Mobile topbar */}
+        <div className="mobile-topbar">
+          {view === 'orderDetail' ?
+          <button className="icon-btn mb-back" onClick={() => setView('orders')} title="뒤로">
+              <IconArrowLeft size={20} />
+            </button> :
+
+          <span className="mb-side-spacer" />
+          }
+          <div className="mb-title">{pageTitle}</div>
+          <div className="mb-actions">
+            <button className="icon-btn" title="알림">
+              <IconBell size={18} />
+              <span className="pip" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile search bar */}
+        <div className="mobile-search">
+          <div className="search">
+            <span className="search-icon"><IconSearch size={16} /></span>
+            <input
+              placeholder={role === 'seller' ? '주문번호, 상품코드로 검색' : '상품명, 판매사, 제조사로 검색'}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)} />
+            
+          </div>
+        </div>
+
+        <div className="topbar">
+          <div className="search">
+            <span className="search-icon"><IconSearch size={16} /></span>
+            <input
+              placeholder={role === 'seller' ? '주문번호, 상품코드로 검색' : '상품명, 판매사, 제조사로 검색'}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)} style={{ width: "275.82px" }} />
+            
+          </div>
+          <span className="spacer" />
+          <div className="topbar-actions">
+            <button className="icon-btn" title="알림">
+              <IconBell size={18} />
+              <span className="pip" />
+            </button>
+            <button className="btn btn-outline btn-sm" onClick={() => setTweaksOpen((v) => !v)}>
+              <IconWand size={14} /> Tweaks
+            </button>
+          </div>
+        </div>
+
+        <div className="content">
+          {view === 'catalog' &&
+          <Catalog
+            role={role}
+            density={density}
+            onOpenProduct={openProduct}
+            onAddToCart={addToCart}
+            saved={saved}
+            toggleSave={toggleSave}
+            search={search}
+            setSearch={setSearch} />
+          }
+          {view === 'orders' &&
+          <OrdersList orders={orders} onOpen={onOpenOrder} onReorder={reorder} />
+          }
+          {view === 'orderDetail' &&
+          <OrderDetail
+            order={currentOrder}
+            onBack={() => setView('orders')}
+            onConfirmReceipt={confirmReceipt}
+            role={role} />
+          }
+          {view === 'checkout' &&
+          <CheckoutScreen
+            cart={cart}
+            role={role}
+            onBack={() => setCartOpen(true)}
+            onComplete={(total) => checkout()} />
+          }
+          {view === 'orderComplete' &&
+          <OrderCompleteScreen
+            orderId={completedOrder?.id}
+            total={completedOrder?.total}
+            onViewOrders={() => { setCurrentOrder(completedOrder); setView('orders'); }}
+            onContinue={() => setView('catalog')} />
+          }
+          {view === 'seller' &&
+          <SellerDashboard onRoleSwitch={() => setRole('buyer_retail')}
+            onOpenOrder={(o) => { setCurrentOrder(o); setView('sellerOrderDetail'); }} />
+          }
+          {view === 'sellerOrderDetail' &&
+          <window.SellerOrderDetail order={currentOrder} onBack={() => setView('seller')} />
+          }
+          {view === 'sellerProducts' &&
+          <window.SellerProductList />
+          }
+          {view === 'sellerInventory' &&
+          <window.SellerInventory />
+          }
+          {view === 'sellerSettlement' &&
+          <window.SellerSettlement />
+          }
+          {view === 'adminUsers' &&
+          <window.AdminUserMgmt onEditUser={(u) => { setEditingUser(u); setView('adminAccountEdit'); }} />
+          }
+          {view === 'adminBulkUpload' &&
+          <window.AdminBulkUpload />
+          }
+          {view === 'adminMonitor' &&
+          <window.AdminIntegrationMonitor />
+          }
+          {view === 'adminAccountEdit' &&
+          <window.AdminAccountEditor user={editingUser} onBack={() => setView('adminUsers')} />
+          }
+        </div>
+      </main>
+
+      <ProductSheet
+        open={sheetOpen}
+        product={selected}
+        onClose={closeSheet}
+        onAddToCart={addToCart}
+        role={role} />
+
+      {/* Mobile bottom nav */}
+      <nav className="mobile-nav">
+        <div className="mobile-nav-inner">
+          {role !== 'seller' && role !== 'admin' ? (
+            <>
+              <button className={`mobile-nav-item ${view === 'catalog' ? 'active' : ''}`} onClick={() => setView('catalog')}>
+                <IconHome size={20} />
+                <span>상품</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'orders' || view === 'orderDetail' ? 'active' : ''}`} onClick={() => setView('orders')}>
+                <IconReceipt size={20} />
+                <span>주문</span>
+              </button>
+              <button className="mobile-nav-item" onClick={() => setCartOpen(true)}>
+                <IconCart size={20} />
+                <span>장바구니</span>
+                {cartCount > 0 && <span className="pip">{cartCount}</span>}
+              </button>
+              <button className="mobile-nav-item">
+                <IconHeart size={20} />
+                <span>관심</span>
+              </button>
+              <button className="mobile-nav-item" onClick={() => setTweaksOpen(true)}>
+                <IconUser size={20} />
+                <span>계정</span>
+              </button>
+            </>
+          ) : role === 'seller' ? (
+            <>
+              <button className={`mobile-nav-item ${view === 'seller' ? 'active' : ''}`} onClick={() => setView('seller')}>
+                <IconHome size={20} />
+                <span>대시보드</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'sellerProducts' ? 'active' : ''}`} onClick={() => setView('sellerProducts')}>
+                <IconPackage size={20} />
+                <span>내 상품</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'sellerInventory' ? 'active' : ''}`} onClick={() => setView('sellerInventory')}>
+                <IconBox size={20} />
+                <span>재고</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'sellerSettlement' ? 'active' : ''}`} onClick={() => setView('sellerSettlement')}>
+                <IconDollar size={20} />
+                <span>정산</span>
+              </button>
+              <button className="mobile-nav-item" onClick={() => setTweaksOpen(true)}>
+                <IconUser size={20} />
+                <span>계정</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button className={`mobile-nav-item ${view === 'adminUsers' ? 'active' : ''}`} onClick={() => setView('adminUsers')}>
+                <IconUsers size={20} />
+                <span>회원</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'adminBulkUpload' ? 'active' : ''}`} onClick={() => setView('adminBulkUpload')}>
+                <IconBox size={20} />
+                <span>업로드</span>
+              </button>
+              <button className={`mobile-nav-item ${view === 'adminMonitor' ? 'active' : ''}`} onClick={() => setView('adminMonitor')}>
+                <IconAlertTriangle size={20} />
+                <span>모니터링</span>
+              </button>
+              <button className="mobile-nav-item" onClick={() => setTweaksOpen(true)}>
+                <IconUser size={20} />
+                <span>계정</span>
+              </button>
+            </>
+          )}
+        </div>
+      </nav>
+
+      <CartDrawer
+        open={cartOpen}
+        cart={cart}
+        onClose={() => setCartOpen(false)}
+        onInc={inc}
+        onDec={dec}
+        onRemove={remove}
+        onCheckout={checkout}
+        role={role} />
+      
+
+      {/* Tweaks panel */}
+      <div className={`tweaks-panel ${tweaksOpen ? 'open' : ''}`}>
+        <div className="tweaks-head">
+          <h4>Tweaks</h4>
+          <button className="icon-btn" style={{ width: 24, height: 24 }} onClick={() => setTweaksOpen(false)}>
+            <IconClose size={14} />
+          </button>
+        </div>
+        <div className="tweaks-body">
+          <div className="tweak-group">
+            <label>계정 유형 (가격 정책)</label>
+            <div className="seg">
+              <button className={role === 'buyer_retail' ? 'on' : ''} onClick={() => {setRole('buyer_retail');persistTweak('role', 'buyer_retail');}}>소매</button>
+              <button className={role === 'buyer_wholesale' ? 'on' : ''} onClick={() => {setRole('buyer_wholesale');persistTweak('role', 'buyer_wholesale');}}>도매</button>
+              <button className={role === 'seller' ? 'on' : ''} onClick={() => {setRole('seller');persistTweak('role', 'seller');}}>판매사</button>
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--fg-subtle)', marginTop: 6, lineHeight: 1.5 }}>
+              {role === 'buyer_retail' && '도매 단가 + 15% 가산율이 적용된 소매 가격이 노출됩니다.'}
+              {role === 'buyer_wholesale' && '판매사가 입력한 도매 단가가 그대로 노출됩니다.'}
+              {role === 'seller' && '주문 처리 · 재고 · 정산 중심의 판매사 화면입니다.'}
+            </div>
+          </div>
+
+          <div className="tweak-group">
+            <label>그리드 밀도</label>
+            <div className="seg">
+              <button className={density === 'cozy' ? 'on' : ''} onClick={() => {setDensity('cozy');persistTweak('density', 'cozy');}}>Cozy</button>
+              <button className={density === 'compact' ? 'on' : ''} onClick={() => {setDensity('compact');persistTweak('density', 'compact');}}>Compact</button>
+            </div>
+          </div>
+
+          <div className="tweak-group">
+            <label>빠른 이동</label>
+            <div className="col" style={{ gap: 6 }}>
+              <button className="btn btn-outline btn-sm" onClick={() => setView('onboarding')}>온보딩 화면</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setView('login')}>로그인</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setView('signup')}>회원가입</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setView('catalog')}>상품 탐색으로</button>
+              <button className="btn btn-outline btn-sm" onClick={() => setView('orders')}>주문 내역으로</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setCart([{...window.BEER_PRODUCTS[0], qty:2},{...window.BEER_PRODUCTS[6],qty:1}]); setView('checkout'); }}>결제 화면</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setCurrentOrder(orders[0]); setView('orderDetail'); }}>주문 상세</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('seller'); setView('sellerOrderDetail'); setCurrentOrder(orders[0]); }}>판매사 주문처리</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('seller'); setView('sellerProducts'); }}>판매사 상품목록</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('seller'); setView('sellerInventory'); }}>재고 현황</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('admin'); setView('adminUsers'); }}>관리자 회원관리</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('admin'); setView('adminBulkUpload'); }}>벌크 업로드</button>
+              <button className="btn btn-outline btn-sm" onClick={() => { setRole('admin'); setView('adminMonitor'); }}>연동 모니터링</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>);
+
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+
+</body></html>
