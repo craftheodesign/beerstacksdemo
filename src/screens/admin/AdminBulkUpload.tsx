@@ -8,8 +8,22 @@ import { Select } from '../../components/ui/Select'
 const STEPS = ['파일 업로드', '미리보기/검증', '오류 수정', '등록 완료']
 const ERRORS = [
   { type: '오류' as const, code: 'DUPLICATE_CODE', msg: 'SKU002가 2회 등장. 상품 코드 수정 필요.', row: 12 },
-  { type: '오류' as const, code: 'MISSING_FIELD', msg: '도매가 비어 있음. 인라인 수정 후 재검증.', row: 23 },
+  { type: '오류' as const, code: 'MISSING_FIELD', msg: '판매 단위, 박스당 입수량, 페어링 카테고리 중 필수값 누락.', row: 23 },
   { type: '경고' as const, code: 'PRICE_OUTLIER', msg: '평균 대비 25% 이상 높음. 검토 후 진행 가능.', row: 7 },
+]
+const REQUIRED_COLUMNS = [
+  'seller_code',
+  'seller_sku',
+  'product_name',
+  'abv_percent',
+  'volume_ml',
+  'description_short',
+  'pairing_food_category',
+  'sales_unit_type',
+  'units_per_box/keg_spec',
+  'wholesale_unit_price',
+  'stock_quantity',
+  'image_main_url',
 ]
 
 export function AdminBulkUpload() {
@@ -48,6 +62,17 @@ export function AdminBulkUpload() {
               <Button variant="outline">
               <IconWand size={16} /> 템플릿 다운로드
               </Button>
+            </div>
+          </div>
+          <div className="mb-5 rounded-[var(--r)] border border-[var(--stroke-subtle)] bg-[var(--gray-50)] p-4">
+            <div className="mb-2 text-[13px] font-bold text-[var(--fg)]">필수 에셋 시트 컬럼</div>
+            <div className="flex flex-wrap gap-1.5">
+              {REQUIRED_COLUMNS.map(column => (
+                <Badge key={column} variant="neutral">{column}</Badge>
+              ))}
+            </div>
+            <div className="mt-3 text-[12px] leading-relaxed text-[var(--fg-subtle)]">
+              판매 단위는 <strong>box/keg</strong>만 허용하며, box는 박스당 입수량, keg는 케그 규격이 필수입니다.
             </div>
           </div>
           <div
@@ -141,7 +166,7 @@ export function AdminBulkUpload() {
             <table>
               <thead>
                 <tr>
-                  {['행', '상품 코드', '상품명', '도매가', '오류'].map(h => <th key={h}>{h}</th>)}
+                  {['행', '상품 코드', '상품명', '판매 단위', '입수/규격', '오류'].map(h => <th key={h}>{h}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -149,14 +174,16 @@ export function AdminBulkUpload() {
                   <td className="cell-muted">12</td>
                   <td><input defaultValue="SKU002" style={{ width: 100, padding: '4px 8px', border: '1px solid var(--red-700)', borderRadius: 6, fontSize: 12 }} /></td>
                   <td style={{ fontSize: 13 }}>병맥주 B</td>
-                  <td>36,000</td>
+                  <td>box</td>
+                  <td>24병/박스</td>
                   <td><Badge variant="critical">중복 코드</Badge></td>
                 </tr>
                 <tr>
                   <td className="cell-muted">23</td>
                   <td style={{ fontSize: 13 }}>SKU009</td>
                   <td style={{ fontSize: 13 }}>크래프트 라거 A</td>
-                  <td><input placeholder="도매가 입력" style={{ width: 100, padding: '4px 8px', border: '1px solid var(--red-700)', borderRadius: 6, fontSize: 12 }} /></td>
+                  <td><input placeholder="box/keg" style={{ width: 88, padding: '4px 8px', border: '1px solid var(--red-700)', borderRadius: 6, fontSize: 12 }} /></td>
+                  <td><input placeholder="24병/박스" style={{ width: 100, padding: '4px 8px', border: '1px solid var(--red-700)', borderRadius: 6, fontSize: 12 }} /></td>
                   <td><Badge variant="critical">필수값 누락</Badge></td>
                 </tr>
               </tbody>

@@ -113,7 +113,7 @@ export function SellerOrderDetail({ order, onBack }: Props) {
               </div>
               <div>
                 <div className="cart-name">{it.name}</div>
-                <div className="cart-meta">{it.code} · {it.qty}박스</div>
+                <div className="cart-meta">{it.code} · {it.qty}{it.unit} {it.unitSpec ? `· ${it.unitSpec}` : ''}</div>
               </div>
               <div className="cart-price">{formatWon(it.price * it.qty)}</div>
             </div>
@@ -127,7 +127,11 @@ export function SellerOrderDetail({ order, onBack }: Props) {
             <div className="section-title"><IconUsers size={14} /> 구매사 · 배송지</div>
             <div className="kv-grid">
               <span className="k">구매사</span><span className="v">{order.buyer}</span>
+              <span className="k">사업자 주소</span><span className="v">{order.businessAddr ?? '서울특별시 서대문구 연세로 14, 2층 본사'}</span>
+              <span className="k">수령처</span><span className="v">{order.deliveryName ?? order.buyer}</span>
+              <span className="k">담당자</span><span className="v">{order.recipientName ?? '김민준'} · {order.recipientPhone ?? '010-1234-5678'}</span>
               <span className="k">배송지</span><span className="v">{order.addr}</span>
+              <span className="k">하역 안내</span><span className="v">{order.unloadingNote ?? '후문 하역 가능'}</span>
               <span className="k">결제</span><span className="v">{order.pg}</span>
             </div>
           </div>

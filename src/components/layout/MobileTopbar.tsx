@@ -10,6 +10,8 @@ interface Props {
 }
 
 export function MobileTopbar({ title, showBack, onBack, actions }: Props) {
+  const isCatalog = title === '상품 탐색'
+
   return (
     <div className="mobile-topbar">
       {showBack ? (
@@ -19,7 +21,9 @@ export function MobileTopbar({ title, showBack, onBack, actions }: Props) {
       ) : (
         <span className="mb-side-spacer" />
       )}
-      <div className="mb-title">{title}</div>
+      <div className={isCatalog ? 'mb-title mb-brand-logo' : 'mb-title'}>
+        {isCatalog ? 'beerstacks' : title}
+      </div>
       <div className="mb-actions">
         {actions ?? (
           <button type="button" className="icon-btn" title="알림">

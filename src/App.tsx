@@ -27,7 +27,7 @@ import { ADMIN_USERS, AdminUserMgmt, type AdminUser } from './screens/admin/Admi
 import { AdminBulkUpload } from './screens/admin/AdminBulkUpload'
 import { AdminIntegrationMonitor } from './screens/admin/AdminIntegrationMonitor'
 import { AdminAccountEditor } from './screens/admin/AdminAccountEditor'
-import { BEER_PRODUCTS, SAMPLE_ORDERS, type BeerProduct, type Order, type Role } from './data'
+import { BEER_PRODUCTS, SAMPLE_ORDERS, orderUnitPrice, salesUnitName, unitSpecLabel, type BeerProduct, type Order, type Role } from './data'
 import { IconClose } from './icons'
 
 type View =
@@ -138,7 +138,7 @@ export default function App() {
   const qaBootstrap = readQaBootstrap()
   const [isLoggedIn, setIsLoggedIn] = useState(qaBootstrap.isLoggedIn)
   const [role, setRole] = useState<Role>(qaBootstrap.role)
-  const [density, setDensity] = useState<'cozy' | 'compact'>(qaBootstrap.density)
+  const [density] = useState<'cozy' | 'compact'>(qaBootstrap.density)
   const [tweaksOpen, setTweaksOpen] = useState(false)
   const [view, setView] = useState<View>(qaBootstrap.view)
   const [selected, setSelected] = useState<BeerProduct | null>(qaBootstrap.selected)
@@ -210,13 +210,20 @@ export default function App() {
         code: c.code,
         name: c.name,
         qty: c.qty,
-        unit: '박스',
-        price: (role === 'buyer_retail' ? c.wholesalePrice * 1.15 : c.wholesalePrice) * c.boxUnit,
+        unit: salesUnitName(c),
+        unitSpec: unitSpecLabel(c),
+        price: orderUnitPrice(c, role),
       })),
-      total: cart.reduce((s, c) => s + (role === 'buyer_retail' ? c.wholesalePrice * 1.15 : c.wholesalePrice) * c.boxUnit * c.qty, 0) * 1.1,
+      total: cart.reduce((s, c) => s + orderUnitPrice(c, role) * c.qty, 0) * 1.1,
       status: '결제완료',
       statusIdx: 0,
-      addr: '서울특별시 서대문구 연세로 14, 1층 신촌마트',
+      addr: '서울특별시 서대문구 연세로 14, 1층 매장 입구',
+      businessAddr: '서울특별시 서대문구 연세로 14, 2층 본사',
+      deliveryName: '신촌마트 1층 매장',
+      recipientName: '김민준',
+      recipientPhone: '010-1234-5678',
+      deliveryRequest: '영업시간(10-22시) 중 배송',
+      unloadingNote: '후문 하역 가능',
       pg: 'NICE 에스크로 / 계좌이체',
     }
     setOrders(o => [newOrder, ...o])
@@ -286,11 +293,6 @@ export default function App() {
     { value: 'seller', label: '판매사' },
     { value: 'admin', label: '관리자' },
   ]
-  const densityOptions: Array<{ value: 'cozy' | 'compact'; label: string }> = [
-    { value: 'cozy', label: 'Cozy' },
-    { value: 'compact', label: 'Compact' },
-  ]
-
   return (
     <>
       <AppShell
@@ -420,11 +422,6 @@ export default function App() {
               {role === 'seller' && '주문 처리 · 재고 · 정산 중심의 판매사 화면입니다.'}
               {role === 'admin' && '회원 관리 · 상품 업로드 · 연동 모니터링 중심의 관리자 화면입니다.'}
             </div>
-          </Card>
-
-          <Card tone="muted" padding="sm">
-            <div className="text-label-md font-semibold text-text-strong mb-2">그리드 밀도</div>
-            <SegmentedControl value={density} onChange={setDensity} options={densityOptions} size="sm" />
           </Card>
 
           <Card tone="muted" padding="sm">

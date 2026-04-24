@@ -79,7 +79,9 @@ export function OrderDetailScreen({ order, onBack, onConfirmReceipt }: Props) {
               </div>
               <div>
                 <div className="cart-name">{it.name}</div>
-                <div className="cart-meta" style={{ fontFamily: 'var(--font-mono)' }}>{it.code} · {it.qty}박스</div>
+                <div className="cart-meta" style={{ fontFamily: 'var(--font-mono)' }}>
+                  {it.code} · {it.qty}{it.unit} {it.unitSpec ? `· ${it.unitSpec}` : ''}
+                </div>
               </div>
               <div className="cart-price">{formatWon(it.price * it.qty)}</div>
             </div>
@@ -97,9 +99,12 @@ export function OrderDetailScreen({ order, onBack, onConfirmReceipt }: Props) {
               <IconTruck size={14} /> 배송 정보
             </div>
             <div className="kv-grid">
-              <span className="k">받는 사람</span><span className="v">{order.buyer}</span>
+              <span className="k">사업자 주소</span><span className="v">{order.businessAddr ?? '서울특별시 서대문구 연세로 14, 2층 본사'}</span>
+              <span className="k">수령처</span><span className="v">{order.deliveryName ?? order.buyer}</span>
+              <span className="k">담당자</span><span className="v">{order.recipientName ?? '김민준'} · {order.recipientPhone ?? '010-1234-5678'}</span>
               <span className="k">배송지</span><span className="v">{order.addr}</span>
-              <span className="k">요청사항</span><span className="v">영업시간(10–22시) 중 배송</span>
+              <span className="k">하역 안내</span><span className="v">{order.unloadingNote ?? '후문 하역 가능'}</span>
+              <span className="k">요청사항</span><span className="v">{order.deliveryRequest ?? '영업시간(10-22시) 중 배송'}</span>
               <span className="k">송장번호</span><span className="v" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>CJ-6384-0014-2219</span>
             </div>
           </Card>

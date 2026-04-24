@@ -21,34 +21,34 @@ const AUTO_ADVANCE_MS = 5200
 
 const PROMO_BANNERS: BannerSlide[] = [
   {
-    id: 'craft',
-    productId: 'BS-70102',
-    title: '매대의 첫 인상,\n수제맥주의 회전으로.',
-    description: '펍과 바틀샵의 체류 시간과 재구매를 높이는 수제맥주 셀렉션을 제안합니다.',
-    image: '/images/banners/craft-seasonal-v2.png',
-    imageAlt: '탭룸 바 카운터 위에 수제맥주 캔과 병, 맥주잔, 홉이 배치된 프로모션 이미지',
+    id: 'premium-sake',
+    productId: 'ZN-264',
+    title: '프리미엄 니혼슈,\n상차림의 격을 높이다.',
+    description: '월계관 호린, 오쵸코 다이긴죠, 핫카이산 콩고신까지 업장용 고급 사케를 한 번에 제안합니다.',
+    image: '/images/banners/zennihon-premium-v3.png',
+    imageAlt: '프리미엄 니혼슈 병과 오쵸코 사케, 핫카이산 콩고신이 차갑고 고급스러운 배경에 진열된 배너 이미지',
     surface:
-      'radial-gradient(circle at 20% 18%, rgba(255,249,240,0.98) 0%, rgba(255,244,234,0.92) 35%, rgba(244,220,196,0.72) 60%, rgba(198,136,76,0.3) 100%), linear-gradient(135deg, #fff7ef 0%, #fff7f0 52%, #f7dfc6 100%)',
+      'radial-gradient(circle at 20% 18%, rgba(255,255,255,0.98) 0%, rgba(246,251,255,0.92) 35%, rgba(222,234,242,0.72) 64%, rgba(181,202,216,0.34) 100%), linear-gradient(135deg, #f5faff 0%, #ffffff 52%, #dfeaf2 100%)',
   },
   {
-    id: 'nihonshu',
-    productId: 'BS-70101',
-    title: '일본의 깊은 맛,\n비즈니스의 새로운 가치.',
-    description: '프리미엄 니혼슈, 도소매 전문으로 공급합니다.',
-    image: '/images/banners/nihonshu-premium-v2.png',
-    imageAlt: '차갑게 칠링된 니혼슈 병과 잔이 얼음 위에 진열된 프리미엄 프로모션 이미지',
+    id: 'daily-sake',
+    productId: 'ZN-115',
+    title: '회전 빠른 데일리 사케,\n냉장고를 가볍게 채우다.',
+    description: '나마죠죠, 더 컵, 스모팩처럼 테이블 회전과 소량 주문에 맞는 실속형 라인업입니다.',
+    image: '/images/banners/zennihon-daily-v3.png',
+    imageAlt: '나마죠죠 병, 월계관 더 컵, 스모팩, 유즈슈가 이자카야 카운터 배경에 진열된 배너 이미지',
     surface:
-      'radial-gradient(circle at 20% 18%, rgba(255,255,255,0.98) 0%, rgba(248,250,253,0.92) 34%, rgba(231,238,246,0.74) 62%, rgba(199,211,226,0.38) 100%), linear-gradient(135deg, #f4f8fc 0%, #fbfcfe 52%, #e7eef6 100%)',
+      'radial-gradient(circle at 20% 18%, rgba(255,252,246,0.98) 0%, rgba(255,247,236,0.92) 34%, rgba(238,219,194,0.7) 62%, rgba(201,151,92,0.28) 100%), linear-gradient(135deg, #fff9f1 0%, #fffdf8 52%, #f0dfc9 100%)',
   },
   {
-    id: 'nonal',
-    productId: 'BS-70103',
-    title: '가볍게 선택하고,\n확실히 다시 찾게.',
-    description: '무알콜 맥주로 런치와 패밀리 채널의 새로운 매출 기회를 넓혀보세요.',
-    image: '/images/banners/nonal-refresh-v2.png',
-    imageAlt: '차갑게 진열된 무알콜 캔과 병, 맥주잔, 라임과 민트가 함께 있는 프로모션 이미지',
+    id: 'wine-cellar',
+    productId: 'ZN-4731',
+    title: '와인까지 한 번에,\n업장 셀렉션 완성.',
+    description: '스파클링과 레드 와인까지 묶어 바틀샵, 다이닝, 호텔 발주 구성을 빠르게 넓힙니다.',
+    image: '/images/banners/zennihon-wine-v3.png',
+    imageAlt: '스파클링 와인과 레드 와인 병들이 레스토랑 셀러 분위기의 배경에 진열된 배너 이미지',
     surface:
-      'radial-gradient(circle at 19% 18%, rgba(255,255,255,0.98) 0%, rgba(244,251,255,0.92) 34%, rgba(224,242,252,0.76) 60%, rgba(157,216,238,0.32) 100%), linear-gradient(135deg, #f5fbff 0%, #ffffff 54%, #dff2fc 100%)',
+      'radial-gradient(circle at 19% 18%, rgba(255,251,244,0.96) 0%, rgba(248,239,225,0.9) 34%, rgba(200,172,132,0.52) 62%, rgba(81,55,42,0.32) 100%), linear-gradient(135deg, #fff8ed 0%, #fbf5ec 54%, #d7b98d 100%)',
   },
 ]
 

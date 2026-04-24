@@ -6,7 +6,19 @@ import { QtyStepper } from '../ui/QtyStepper'
 import { cn } from '../ui/cn'
 import { PriceMask } from '../ui/PriceMask'
 import { IconArrowLeft, IconClose, IconStar, IconHeart } from '../../icons'
-import { type BeerProduct, type BeerStyle, type Role, formatWon, priceFor } from '../../data'
+import {
+  type BeerProduct,
+  type BeerStyle,
+  type Role,
+  formatWon,
+  orderUnitPrice,
+  pairingLabels,
+  priceFor,
+  productShortDescription,
+  unitContentsLabel,
+  salesUnitName,
+  unitSpecLabel,
+} from '../../data'
 
 const THUMB_STYLES: BeerStyle[] = ['gold', 'amber', 'wheat', 'dark']
 
@@ -27,8 +39,11 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
 
   if (!product) return null
   const price = priceFor(product, role)
-  const tierLabel = role === 'buyer_retail' ? '소매 단가' : '도매 단가'
-  const boxPrice = price * product.boxUnit
+  const unitName = salesUnitName(product)
+  const unitPrice = orderUnitPrice(product, role)
+  const unitContents = unitContentsLabel(product)
+  const unitSpec = unitSpecLabel(product)
+  const shortDescription = productShortDescription(product)
 
   return (
     <>
@@ -46,7 +61,6 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
           </Button>
           <div style={{ flex: 1 }}>
             <div className="sheet-title">상품 상세</div>
-            <div className="sheet-sub">코드 {product.code} · 판매사 {product.seller}</div>
           </div>
           <Button variant="ghost" size="icon" onClick={onClose}>
             <IconClose size={18} />
@@ -56,7 +70,11 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
         <div className="sheet-body">
           <div className="detail-hero">
             <div className="absolute inset-0 flex items-center justify-center">
-              <BeerBox style={[product.style, ...THUMB_STYLES].filter((v, i, a) => a.indexOf(v) === i)[thumbIdx] ?? product.style} />
+              {product.image ? (
+                <img className="detail-product-image" src={product.image} alt={product.name} />
+              ) : (
+                <BeerBox style={[product.style, ...THUMB_STYLES].filter((v, i, a) => a.indexOf(v) === i)[thumbIdx] ?? product.style} />
+              )}
             </div>
             <div style={{ position: 'absolute', top: 12, left: 12, display: 'flex', gap: 6 }}>
               <Badge variant="brand">{product.cat}</Badge>
@@ -64,18 +82,20 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
             </div>
           </div>
 
-          <div className="detail-thumbrow">
-            {[product.style, ...THUMB_STYLES].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).map((s, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setThumbIdx(i)}
-                className={cn('t', thumbIdx === i && 'sel')}
-              >
-                <BeerBox style={s} />
-              </button>
-            ))}
-          </div>
+          {!product.image && (
+            <div className="detail-thumbrow">
+              {[product.style, ...THUMB_STYLES].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).map((s, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setThumbIdx(i)}
+                  className={cn('t', thumbIdx === i && 'sel')}
+                >
+                  <BeerBox style={s} />
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="detail-info">
             <div className="muted" style={{ fontSize: 12, fontWeight: 500, marginTop: 16 }}>
@@ -88,33 +108,30 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
               </span>
               <span>리뷰 {product.reviews}</span>
               <span>·</span>
-              <span>박스당 {product.boxUnit}병 · 재고 <strong className={product.stock < 100 ? 'text-text-danger' : 'text-text-strong'}>{product.stock}</strong> 박스</span>
+              <span>{unitSpec} · 재고 <strong className={product.stock < 100 ? 'text-text-danger' : 'text-text-strong'}>{product.stock}</strong> {unitName}</span>
             </div>
 
             <div className="price-hero">
               <div className="min-w-0">
-                <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--fg-subtle)' }}>
-                  {tierLabel}
-                </div>
                 {isLoggedIn ? (
                   <>
                     <div className="row" style={{ alignItems: 'baseline', gap: 6 }}>
-                      <span className="main">{formatWon(price)}</span>
-                      <span className="per">/ 병</span>
+                      <span className="main" style={{ color: 'var(--carrot-700)' }}>{formatWon(unitPrice)}</span>
+                      <span className="per" style={{ color: 'var(--fg)' }}>/ {unitName}</span>
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--fg-subtle)', marginTop: 2 }}>
-                      박스({product.boxUnit}병) <strong className="text-text-strong">{formatWon(boxPrice)}</strong>
+                      {unitContents} · {product.pkg || unitName}당 {formatWon(price)}
                     </div>
                   </>
                 ) : (
                   <PriceMask className="mt-1 w-fit min-w-[220px]" onUnlock={onRequireLogin}>
                     <div>
                       <div className="row" style={{ alignItems: 'baseline', gap: 6 }}>
-                        <span className="main">{formatWon(price)}</span>
-                        <span className="per">/ 병</span>
+                        <span className="main" style={{ color: 'var(--carrot-700)' }}>{formatWon(unitPrice)}</span>
+                        <span className="per" style={{ color: 'var(--fg)' }}>/ {unitName}</span>
                       </div>
                       <div style={{ fontSize: 12, color: 'var(--fg-subtle)', marginTop: 2 }}>
-                        박스({product.boxUnit}병) <strong className="text-text-strong">{formatWon(boxPrice)}</strong>
+                        {unitContents} · {product.pkg || unitName}당 {formatWon(price)}
                       </div>
                     </div>
                   </PriceMask>
@@ -127,20 +144,26 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
                 ['카테고리', product.cat],
                 ['도수', `${product.abv}%`],
                 ['용량', `${product.vol}ml`],
-                ['박스 입수량', `${product.boxUnit}병`],
+                ['판매 단위', unitName],
+                [unitName === '케그' ? '케그 규격' : '박스 입수량', unitSpec],
+                ['페어링', pairingLabels(product).join(', ')],
                 ['제조/수입사', product.maker],
                 ['원산지', product.origin],
-                ['상품코드', product.code],
-                ['판매사 코드', product.sellerCode],
-              ].map(([k, v]) => (
+              ].filter(([, v]) => v).map(([k, v]) => (
                 <div key={k} className="spec-item">
                   <span className="sl">{k}</span>
-                  <span className={cn('sv', ['상품코드', '판매사 코드'].includes(k) && 'font-mono text-[12px]')}>
+                  <span className="sv">
                     {v}
                   </span>
                 </div>
               ))}
             </div>
+
+            {shortDescription && (
+              <div style={{ marginTop: 20, padding: 14, background: 'var(--gray-50)', borderRadius: 12, fontSize: 13, lineHeight: 1.6, color: 'var(--fg)' }}>
+                {shortDescription}
+              </div>
+            )}
 
             {product.desc && (
               <div style={{ marginTop: 20, padding: 14, background: 'var(--gray-50)', borderRadius: 12, fontSize: 13, lineHeight: 1.6, color: 'var(--fg-muted)' }}>
@@ -150,15 +173,15 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
           </div>
         </div>
 
-        <div className="sheet-footer">
-          <QtyStepper value={qty} onChange={setQty} min={1} size="lg" />
-          <Button variant="outline" size="lg">
+        <div className="sheet-footer product-sheet-footer">
+          <QtyStepper value={qty} onChange={setQty} min={1} size="lg" className="product-sheet-qty" />
+          <Button variant="outline" size="lg" className="product-sheet-wish">
             <IconHeart size={16} /> 관심
           </Button>
           <Button
             variant="primary"
             size="lg"
-            className="flex-1"
+            className="product-sheet-cart flex-1"
             onClick={() => {
               if (!isLoggedIn) {
                 onClose()
@@ -169,7 +192,7 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
               onClose()
             }}
           >
-            {isLoggedIn ? `${formatWon(boxPrice * qty)} · 장바구니 담기` : '로그인 후 주문 가능'}
+            {isLoggedIn ? `${formatWon(unitPrice * qty)} · ${unitName} 담기` : '로그인 후 주문 가능'}
           </Button>
         </div>
       </aside>

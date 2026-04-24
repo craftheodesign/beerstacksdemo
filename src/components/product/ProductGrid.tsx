@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
 import { Chip } from '../ui/Chip'
 import { PageHeader } from '../ui/PageHeader'
@@ -49,6 +49,43 @@ export function ProductGrid({ role, isLoggedIn, density = 'cozy', onOpenProduct,
   const [cat, setCat] = useState('all')
   const [sort, setSort] = useState('추천순')
   const [sortOpen, setSortOpen] = useState(false)
+  const chipRowRef = useRef<HTMLDivElement>(null)
+  const [chipFade, setChipFade] = useState({ left: false, right: false })
+
+  useEffect(() => {
+    const chipRow = chipRowRef.current
+    if (!chipRow) return
+
+    const updateChipFade = () => {
+      const scrollBuffer = 1
+      const hasOverflow = chipRow.scrollWidth > chipRow.clientWidth + scrollBuffer
+      const next = {
+        left: hasOverflow && chipRow.scrollLeft > scrollBuffer,
+        right: hasOverflow && chipRow.scrollLeft + chipRow.clientWidth < chipRow.scrollWidth - scrollBuffer,
+      }
+
+      setChipFade(current => (
+        current.left === next.left && current.right === next.right ? current : next
+      ))
+    }
+
+    updateChipFade()
+    const frame = window.requestAnimationFrame(updateChipFade)
+    chipRow.addEventListener('scroll', updateChipFade, { passive: true })
+    window.addEventListener('resize', updateChipFade)
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateChipFade)
+      : null
+    resizeObserver?.observe(chipRow)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      chipRow.removeEventListener('scroll', updateChipFade)
+      window.removeEventListener('resize', updateChipFade)
+      resizeObserver?.disconnect()
+    }
+  }, [])
 
   let list = BEER_PRODUCTS.filter(p => {
     if (cat !== 'all' && p.category !== cat) return false
@@ -76,8 +113,8 @@ export function ProductGrid({ role, isLoggedIn, density = 'cozy', onOpenProduct,
       />
 
       <div className="filter-bar">
-        <div className="chip-scroll">
-          <div className="chip-row">
+        <div className={cn('chip-scroll', chipFade.left && 'has-left-fade', chipFade.right && 'has-right-fade')}>
+          <div ref={chipRowRef} className="chip-row">
             {BEER_CATEGORIES.map(c => (
               <Chip key={c.id} selected={cat === c.id} onClick={() => setCat(c.id)}>
                 {c.label}

@@ -22,4 +22,6 @@ pnpm-debug.log*
 # Local tooling and generated QA artifacts
 .claude/
 .omx/
+.playwright-mcp/
 output/
+catalog-after-*.png

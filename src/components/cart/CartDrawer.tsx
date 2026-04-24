@@ -2,7 +2,7 @@ import { BeerBox } from '../product/BeerBottle'
 import { Button } from '../ui/Button'
 import { QtyStepper } from '../ui/QtyStepper'
 import { IconClose, IconCart, IconTrash, IconSparkles } from '../../icons'
-import { type BeerProduct, type Role, formatWon, priceFor } from '../../data'
+import { type BeerProduct, type Role, formatWon, orderUnitPrice, salesUnitName, unitSpecLabel } from '../../data'
 
 export type CartItem = BeerProduct & { qty: number }
 
@@ -18,7 +18,7 @@ interface Props {
 }
 
 export function CartDrawer({ open, cart, onClose, onInc, onDec, onRemove, onCheckout, role }: Props) {
-  const priceOf = (p: CartItem) => priceFor(p, role) * p.boxUnit
+  const priceOf = (p: CartItem) => orderUnitPrice(p, role)
   const subtotal = cart.reduce((s, i) => s + priceOf(i) * i.qty, 0)
   const vat = Math.round(subtotal * 0.1)
   const total = subtotal + vat
@@ -36,7 +36,7 @@ export function CartDrawer({ open, cart, onClose, onInc, onDec, onRemove, onChec
         <div className="sheet-header">
           <div style={{ flex: 1 }}>
             <div className="sheet-title">장바구니</div>
-            <div className="sheet-sub">{cart.length}개 품목 · 박스 단위 주문</div>
+            <div className="sheet-sub">{cart.length}개 품목 · 박스/케그 단위 주문</div>
           </div>
           <Button variant="ghost" size="icon" onClick={onClose}>
             <IconClose size={18} />
@@ -69,7 +69,10 @@ export function CartDrawer({ open, cart, onClose, onInc, onDec, onRemove, onChec
                   </div>
                   <div>
                     <div className="cart-name">{p.name}</div>
-                    <div className="cart-meta">{p.seller} · 박스 {p.boxUnit}병</div>
+                    <div className="cart-meta">{p.seller} · {unitSpecLabel(p)}</div>
+                    <div className="mt-1 text-[12px] font-semibold text-[var(--fg-muted)]">
+                      수량 {p.qty}{salesUnitName(p)}
+                    </div>
                     <div className="row" style={{ marginTop: 8, gap: 8 }}>
                       <QtyStepper value={p.qty} onChange={v => v < p.qty ? onDec(p.id) : onInc(p.id)} min={1} />
                       <Button variant="ghost" size="icon" className="w-7 h-7 text-text-subtle hover:text-text-danger" onClick={() => onRemove(p.id)}>
@@ -90,7 +93,7 @@ export function CartDrawer({ open, cart, onClose, onInc, onDec, onRemove, onChec
 
               <div style={{ marginTop: 12, padding: 12, background: 'var(--carrot-100)', borderRadius: 12, fontSize: 12, color: 'var(--carrot-800)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                 <IconSparkles size={14} className="flex-shrink-0 mt-0.5" />
-                <span>NICE 에스크로 계좌이체로 결제 · 결제 완료시 판매사에 카카오 알림톡이 자동 발송됩니다.</span>
+                <span>주문 수량은 박스/케그 기준입니다. NICE 에스크로 결제 완료시 판매사에 카카오 알림톡이 자동 발송됩니다.</span>
               </div>
             </>
           )}

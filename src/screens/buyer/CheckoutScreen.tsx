@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { IconArrowLeft, IconTruck, IconDollar, IconReceipt, IconSparkles } from '../../icons'
 import { type CartItem } from '../../components/cart/CartDrawer'
-import { type Role, formatWon, priceFor } from '../../data'
+import { type Role, formatWon, orderUnitPrice, salesUnitName, unitSpecLabel } from '../../data'
 import { Button } from '../../components/ui/Button'
+import { Input } from '../../components/ui/Input'
 
 type PayMethod = '계좌이체' | '가상계좌' | '법인카드'
 
@@ -15,7 +16,8 @@ interface Props {
 
 export function CheckoutScreen({ cart, role, onBack, onComplete }: Props) {
   const [payMethod, setPayMethod] = useState<PayMethod>('계좌이체')
-  const priceOf = (p: CartItem) => priceFor(p, role) * p.boxUnit
+  const [sameAsBusiness, setSameAsBusiness] = useState(false)
+  const priceOf = (p: CartItem) => orderUnitPrice(p, role)
   const subtotal = cart.reduce((s, i) => s + priceOf(i) * i.qty, 0)
   const vat = Math.round(subtotal * 0.1)
   const total = subtotal + vat
@@ -39,17 +41,46 @@ export function CheckoutScreen({ cart, role, onBack, onComplete }: Props) {
             <div className="section-title">
               <IconTruck size={14} /> 배송지
             </div>
+            <div className="mb-4 rounded-[var(--r)] bg-[var(--gray-50)] p-3">
+              <div className="text-[12px] font-semibold text-[var(--fg-subtle)]">사업자 등록 주소</div>
+              <div className="mt-1 text-[13px] font-medium text-[var(--fg)]">서울특별시 서대문구 연세로 14, 2층 본사</div>
+            </div>
+            <label className="mb-4 flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[var(--fg)]">
+              <input
+                type="checkbox"
+                checked={sameAsBusiness}
+                onChange={event => setSameAsBusiness(event.target.checked)}
+                style={{ accentColor: 'var(--carrot-600)', width: 16, height: 16 }}
+              />
+              사업자 등록 주소와 동일
+            </label>
+            <div key={sameAsBusiness ? 'business-address' : 'delivery-address'} className="grid gap-3 sm:grid-cols-2">
+              <Input label="수령처명" defaultValue={sameAsBusiness ? '신촌마트 본사' : '신촌마트 1층 매장'} />
+              <Input label="수령 담당자" defaultValue="김민준" />
+              <Input label="담당자 연락처" defaultValue="010-1234-5678" />
+              <Input label="우편번호" defaultValue="03779" />
+              <Input label="기본 주소" containerClassName="sm:col-span-2" defaultValue={sameAsBusiness ? '서울특별시 서대문구 연세로 14, 2층 본사' : '서울특별시 서대문구 연세로 14'} />
+              <Input label="상세 주소" defaultValue={sameAsBusiness ? '2층 사무실' : '1층 매장 입구'} />
+              <Input label="하역/출입 안내" defaultValue="후문 하역 가능" />
+              <Input label="배송 요청사항" containerClassName="sm:col-span-2" defaultValue="영업시간(10-22시) 중 배송" />
+            </div>
+            <label className="mt-4 flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[var(--fg)]">
+              <input type="checkbox" defaultChecked style={{ accentColor: 'var(--carrot-600)', width: 16, height: 16 }} />
+              이 배송지를 기본 배송지로 저장
+            </label>
+            <div className="mt-4 border-t border-[var(--stroke-subtle)] pt-4">
+              <div className="section-title !mb-2">
+                <IconTruck size={14} /> 배송지 요약
+              </div>
             <div className="kv-grid">
               <span className="k">받는 곳</span>
-              <span className="v">신촌마트</span>
+              <span className="v">{sameAsBusiness ? '신촌마트 본사' : '신촌마트 1층 매장'}</span>
               <span className="k">주소</span>
-              <span className="v">서울특별시 서대문구 연세로 14, 1층</span>
+              <span className="v">{sameAsBusiness ? '서울특별시 서대문구 연세로 14, 2층 본사' : '서울특별시 서대문구 연세로 14, 1층 매장 입구'}</span>
               <span className="k">요청사항</span>
-              <span className="v">영업시간(10–22시) 중 배송</span>
+              <span className="v">후문 하역 가능 · 영업시간(10-22시) 중 배송</span>
             </div>
-            <Button variant="outline" size="sm" className="mt-[14px]">
-              주소 변경
-            </Button>
+            </div>
           </div>
 
           <div className="card card-pad">
@@ -126,7 +157,7 @@ export function CheckoutScreen({ cart, role, onBack, onComplete }: Props) {
                 <div>
                   <div style={{ fontWeight: 600 }}>{p.name}</div>
                   <div style={{ color: 'var(--fg-subtle)', fontSize: 12, marginTop: 2 }}>
-                    {p.qty}박스 · {p.boxUnit}병/박스
+                    {p.qty}{salesUnitName(p)} · {unitSpecLabel(p)}
                   </div>
                 </div>
                 <div style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>

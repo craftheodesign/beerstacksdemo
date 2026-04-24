@@ -7,12 +7,13 @@ interface Props {
   min?: number
   max?: number
   size?: 'sm' | 'lg'
+  className?: string
 }
 
-export function QtyStepper({ value, onChange, min = 1, max, size = 'sm' }: Props) {
+export function QtyStepper({ value, onChange, min = 1, max, size = 'sm', className }: Props) {
   const iconSize = size === 'lg' ? 14 : 12
   return (
-    <div className={cn('qty-stepper', size === 'lg' && 'h-10 [&_button]:h-10 [&_button]:w-10 [&_.qty]:min-w-[48px] [&_.qty]:text-body-md')}>
+    <div className={cn('qty-stepper', size === 'lg' && 'h-10 [&_button]:h-10 [&_button]:w-10 [&_.qty]:min-w-[48px] [&_.qty]:text-body-md', className)}>
       <button
         className="grid place-items-center leading-none"
         onClick={() => onChange(Math.max(min, value - 1))}

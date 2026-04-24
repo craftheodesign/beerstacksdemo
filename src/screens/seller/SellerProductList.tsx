@@ -5,10 +5,10 @@ import { formatWon } from '../../data'
 import { Button } from '../../components/ui/Button'
 
 const SELLER_PRODUCTS = [
-  { code: 'SKU001', name: '한강 페일 에일 330ml', connected: '연결됨', price: 40000, stock: 412 },
-  { code: 'SKU002', name: '한강 IPA 500ml', connected: '부분 연결', price: 36000, stock: 8 },
-  { code: 'SKU003', name: '한강 둔치 스타우트 500ml', connected: '연결됨', price: 38000, stock: 36 },
-  { code: 'SKU004', name: '한강 위트 에일 500ml', connected: '미연결', price: 35000, stock: 0 },
+  { code: 'SKU001', name: '한강 페일 에일 330ml', connected: '연결됨', unit: '박스', spec: '24병/박스', price: 40000, stock: 412 },
+  { code: 'SKU002', name: '한강 IPA 500ml', connected: '부분 연결', unit: '박스', spec: '20병/박스', price: 36000, stock: 8 },
+  { code: 'SKU003', name: '한강 둔치 스타우트 20L', connected: '연결됨', unit: '케그', spec: '20L 케그', price: 138000, stock: 36 },
+  { code: 'SKU004', name: '한강 위트 에일 500ml', connected: '미연결', unit: '박스', spec: '20병/박스', price: 35000, stock: 0 },
 ]
 
 type ConnectedStatus = '연결됨' | '부분 연결' | '미연결'
@@ -69,8 +69,8 @@ export function SellerProductList() {
         <table>
           <thead>
             <tr>
-              {['상품 코드', '상품명', '연결 상태', '기본 도매가', '재고 (박스)', ''].map((h, i) => (
-                <th key={i} style={i === 3 || i === 4 ? { textAlign: 'right' } : undefined}>{h}</th>
+              {['상품 코드', '상품명', '판매 단위', '연결 상태', '기본 도매가', '재고', ''].map((h, i) => (
+                <th key={i} style={i === 4 || i === 5 ? { textAlign: 'right' } : undefined}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -79,6 +79,10 @@ export function SellerProductList() {
               <tr key={p.code} className="row-click">
                 <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{p.code}</td>
                 <td className="cell-strong">{p.name}</td>
+                <td>
+                  <div style={{ fontSize: 13, fontWeight: 700 }}>{p.unit}</div>
+                  <div style={{ marginTop: 2, fontSize: 12, color: 'var(--fg-subtle)' }}>{p.spec}</div>
+                </td>
                 <td>
                   <Badge variant={statMap[p.connected as ConnectedStatus]} dot>{p.connected}</Badge>
                 </td>

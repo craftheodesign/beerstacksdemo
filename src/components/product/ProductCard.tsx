@@ -5,7 +5,7 @@ import { Card } from '../ui/Card'
 import { cn } from '../ui/cn'
 import { PriceMask } from '../ui/PriceMask'
 import { IconPlus, IconHeart, IconHeartFilled } from '../../icons'
-import { formatWon, priceFor, type BeerProduct, type Role } from '../../data'
+import { formatWon, orderUnitPrice, priceFor, salesUnitName, unitSpecLabel, type BeerProduct, type Role } from '../../data'
 
 interface Props {
   product: BeerProduct
@@ -27,6 +27,8 @@ function tagVariant(tag: string): 'brand' | 'info' | 'critical' | 'neutral' {
 
 export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToCart, onRequireLogin, onToggleSave }: Props) {
   const price = priceFor(product, role)
+  const unitName = salesUnitName(product)
+  const orderPrice = orderUnitPrice(product, role)
   const stockLow = product.stock < 60
 
   return (
@@ -35,7 +37,11 @@ export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToC
       onClick={() => onOpen(product)}
     >
       <div className="product-thumb">
-        <BeerBox style={product.style} />
+        {product.image ? (
+          <img className="product-image" src={product.image} alt={product.name} loading="lazy" />
+        ) : (
+          <BeerBox style={product.style} />
+        )}
         <div className="product-stock-tag">
           {product.tags?.[0] ? (
             <Badge variant={tagVariant(product.tags[0])}>{product.tags[0]}</Badge>
@@ -54,7 +60,7 @@ export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToC
           {saved ? <IconHeartFilled size={15} /> : <IconHeart size={15} />}
         </button>
         <div className="product-pkg-tag">
-          {product.pkg || '병'} · ×{product.boxUnit}
+          {unitSpecLabel(product)}
         </div>
       </div>
 
@@ -75,22 +81,18 @@ export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToC
           <div className="price-col flex-1">
             {isLoggedIn ? (
               <>
-                {role === 'buyer_retail' && (
-                  <div className="price-was">
-                    {formatWon(product.wholesalePrice)}
-                  </div>
-                )}
-                <span className="price-main">{formatWon(price)}<span className="price-unit">/병</span></span>
+                <span className="price-main">{formatWon(orderPrice)}<span className="price-unit">/{unitName}</span></span>
+                <div className="mt-1 text-[12px] font-medium text-[var(--fg-subtle)]">
+                  {product.pkg || unitName}당 {formatWon(price)}
+                </div>
               </>
             ) : (
               <PriceMask className="h-full w-full" onUnlock={onRequireLogin}>
                 <div>
-                  {role === 'buyer_retail' && (
-                    <div className="price-was">
-                      {formatWon(product.wholesalePrice)}
-                    </div>
-                  )}
-                  <span className="price-main">{formatWon(price)}<span className="price-unit">/병</span></span>
+                  <span className="price-main">{formatWon(orderPrice)}<span className="price-unit">/{unitName}</span></span>
+                  <div className="mt-1 text-[12px] font-medium text-[var(--fg-subtle)]">
+                    {product.pkg || unitName}당 {formatWon(price)}
+                  </div>
                 </div>
               </PriceMask>
             )}
