@@ -44,7 +44,7 @@ export function SellerOrderDetail({ order, onBack }: Props) {
           <div className="page-sub">{order.date} · {order.buyer}</div>
         </div>
         <div className="row" style={{ gap: 8 }}>
-          <Button variant="outline"><IconRepeat size={16} /> 주문서 출력</Button>
+          <Button variant="outline" onClick={() => showToast('주문서 출력 파일을 준비했습니다.', 'info')}><IconRepeat size={16} /> 주문서 출력</Button>
           {statusIdx < 4 && (
             <Button variant="primary" onClick={advance}>
               {statusIdx === 0 ? '주문 확인' : statusIdx === 1 ? '출고 처리' : statusIdx === 2 ? '배송 완료 처리' : '완료'}
@@ -97,7 +97,7 @@ export function SellerOrderDetail({ order, onBack }: Props) {
                   }}
                 />
               </div>
-              <Button variant="primary">저장</Button>
+              <Button variant="primary" onClick={() => showToast(trackingNum ? '수기 배송 정보를 저장했습니다.' : '송장번호 없이 수기 상태를 저장했습니다.', 'info')}>저장</Button>
             </div>
           )}
         </div>

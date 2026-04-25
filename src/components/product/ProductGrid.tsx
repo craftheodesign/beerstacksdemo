@@ -7,6 +7,7 @@ import { ProductCard } from './ProductCard'
 import { PromoBannerCarousel } from './PromoBannerCarousel'
 import { IconCheck, IconChevronDown, IconRepeat } from '../../icons'
 import { BEER_PRODUCTS, BEER_CATEGORIES, priceFor, type BeerProduct, type Role } from '../../data'
+import { showToast } from '../ui/Toast'
 
 interface Props {
   role: Role
@@ -105,7 +106,7 @@ export function ProductGrid({ role, isLoggedIn, density = 'cozy', onOpenProduct,
       <PageHeader
         title="전체 상품"
         actions={(
-          <Button variant="outline" size="sm" onClick={isLoggedIn ? undefined : onRequireLogin}>
+          <Button variant="outline" size="sm" onClick={isLoggedIn ? () => showToast('최근 주문 상품을 기준으로 재주문 후보를 준비했습니다.', 'info') : onRequireLogin}>
             <IconRepeat size={14} />
             지난 주문 재주문
           </Button>

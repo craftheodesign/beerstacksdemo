@@ -1,6 +1,7 @@
 import { Badge } from '../../components/ui/Badge'
 import { IconRepeat } from '../../icons'
 import { Button } from '../../components/ui/Button'
+import { showToast } from '../../components/ui/Toast'
 
 const FAILURES = [
   { type: '판매사 API', name: '한강맥주', msg: '재고 조회 실패', retries: 2, time: '14:32', status: 'fail' as const },
@@ -20,7 +21,7 @@ export function AdminIntegrationMonitor() {
           <div className="page-title">연동 실패 모니터링</div>
           <div className="page-sub">API 및 알림 연동 실패 이력을 모니터링합니다.</div>
         </div>
-        <Button variant="outline"><IconRepeat size={16} /> 전체 재시도</Button>
+        <Button variant="outline" onClick={() => showToast('실패 항목 전체 재시도를 요청했습니다.')}><IconRepeat size={16} /> 전체 재시도</Button>
       </div>
 
       <div className="stat-row" style={{ marginBottom: 20 }}>
@@ -63,11 +64,11 @@ export function AdminIntegrationMonitor() {
             </div>
             <div className="row" style={{ gap: 6 }}>
               {f.status !== 'resolved' && (
-                <Button size="xs" variant="outline">
+                <Button size="xs" variant="outline" onClick={() => showToast(`${f.name} 재시도를 요청했습니다.`)}>
                   <IconRepeat size={13} /> 재시도
                 </Button>
               )}
-              <Button size="xs" variant="ghost">상세</Button>
+              <Button size="xs" variant="ghost" onClick={() => showToast(`${f.type} · ${f.msg}`, 'info')}>상세</Button>
             </div>
           </div>
         ))}

@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { StatCard } from '../../components/ui/StatCard'
+import { showToast } from '../../components/ui/Toast'
 
 interface Props {
   orders: Order[]
@@ -19,7 +20,7 @@ export function OrdersScreen({ orders, onOpen, onReorder, onConfirmReceipt }: Pr
       <PageHeader
         title="주문 내역"
         description="배송/수령 상태를 확인하고, 지난 주문을 재주문할 수 있습니다."
-        actions={<Button variant="outline"><IconSliders size={16} /> 기간 · 상태</Button>}
+        actions={<Button variant="outline" onClick={() => showToast('기간 · 상태 필터는 샘플 데이터 기준으로 준비되었습니다.', 'info')}><IconSliders size={16} /> 기간 · 상태</Button>}
       />
 
       <div className="stat-row">

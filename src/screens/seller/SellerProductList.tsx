@@ -3,6 +3,7 @@ import { Badge } from '../../components/ui/Badge'
 import { IconPackage, IconSearch } from '../../icons'
 import { formatWon } from '../../data'
 import { Button } from '../../components/ui/Button'
+import { showToast } from '../../components/ui/Toast'
 
 const SELLER_PRODUCTS = [
   { code: 'SKU001', name: '한강 페일 에일 330ml', connected: '연결됨', unit: '박스', spec: '24병/박스', price: 40000, stock: 412 },
@@ -34,7 +35,7 @@ export function SellerProductList() {
           <div className="page-sub">플랫폼에 등록된 상품과 API 연결 상태</div>
         </div>
         <div className="row" style={{ gap: 8 }}>
-          <Button variant="outline"><IconPackage size={16} /> 상품 추가</Button>
+          <Button variant="outline" onClick={() => showToast('상품 추가 양식을 준비했습니다.', 'info')}><IconPackage size={16} /> 상품 추가</Button>
         </div>
       </div>
 
@@ -89,12 +90,45 @@ export function SellerProductList() {
                 <td className="cell-num cell-strong">{formatWon(p.price)}</td>
                 <td className="cell-num" style={{ color: p.stock < 20 ? 'var(--red-700)' : 'var(--fg)', fontWeight: p.stock < 20 ? 700 : 500 }}>{p.stock}</td>
                 <td>
-                  <Button size="xs" variant="outline">수정</Button>
+                  <Button size="xs" variant="outline" onClick={() => showToast(`${p.name} 수정 모드를 준비했습니다.`, 'info')}>수정</Button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="m-seller-products">
+        {list.map(p => (
+          <article key={p.code} className="m-responsive-card">
+            <div className="m-responsive-card-head">
+              <div>
+                <div className="m-responsive-code">{p.code}</div>
+                <div className="m-responsive-title">{p.name}</div>
+              </div>
+              <Badge variant={statMap[p.connected as ConnectedStatus]} dot>{p.connected}</Badge>
+            </div>
+
+            <div className="m-responsive-grid">
+              <div className="m-responsive-field">
+                <span className="m-responsive-label">판매 단위</span>
+                <span className="m-responsive-value">{p.unit} · {p.spec}</span>
+              </div>
+              <div className="m-responsive-field">
+                <span className="m-responsive-label">기본 도매가</span>
+                <span className="m-responsive-value">{formatWon(p.price)}</span>
+              </div>
+              <div className="m-responsive-field">
+                <span className="m-responsive-label">재고</span>
+                <span className="m-responsive-value" style={{ color: p.stock < 20 ? 'var(--red-700)' : 'var(--fg)' }}>{p.stock}</span>
+              </div>
+            </div>
+
+            <div className="m-responsive-actions">
+              <Button size="sm" variant="outline" onClick={() => showToast(`${p.name} 수정 모드를 준비했습니다.`, 'info')}>수정</Button>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   )

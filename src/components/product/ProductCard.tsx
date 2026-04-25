@@ -1,10 +1,9 @@
 import { BeerBox } from './BeerBottle'
 import { Badge } from '../ui/Badge'
-import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { cn } from '../ui/cn'
 import { PriceMask } from '../ui/PriceMask'
-import { IconPlus, IconHeart, IconHeartFilled } from '../../icons'
+import { IconCart, IconHeart, IconHeartFilled } from '../../icons'
 import { formatWon, orderUnitPrice, priceFor, salesUnitName, unitSpecLabel, type BeerProduct, type Role } from '../../data'
 
 interface Props {
@@ -59,6 +58,22 @@ export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToC
         >
           {saved ? <IconHeartFilled size={15} /> : <IconHeart size={15} />}
         </button>
+        <button
+          type="button"
+          className="product-cart"
+          title={isLoggedIn ? '장바구니 담기' : '로그인 후 담기'}
+          aria-label={isLoggedIn ? '장바구니 담기' : '로그인 후 담기'}
+          onClick={event => {
+            event.stopPropagation()
+            if (!isLoggedIn) {
+              onRequireLogin()
+              return
+            }
+            onAddToCart(product)
+          }}
+        >
+          <IconCart size={15} />
+        </button>
         <div className="product-pkg-tag">
           {unitSpecLabel(product)}
         </div>
@@ -97,21 +112,6 @@ export function ProductCard({ product, role, isLoggedIn, saved, onOpen, onAddToC
               </PriceMask>
             )}
           </div>
-          <Button
-            variant="neutral"
-            size="sm"
-            className="shrink-0 self-stretch !h-auto min-h-[40px] px-3"
-            onClick={event => {
-              event.stopPropagation()
-              if (!isLoggedIn) {
-                onRequireLogin()
-                return
-              }
-              onAddToCart(product)
-            }}
-          >
-            <IconPlus size={13} /> {isLoggedIn ? '담기' : '로그인'}
-          </Button>
         </div>
       </div>
     </Card>

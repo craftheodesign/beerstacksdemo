@@ -67,8 +67,8 @@ export function Sidebar({ role, isLoggedIn, view, onNavigate, onCartOpen, onRequ
             <span>장바구니</span>
             {isLoggedIn && cartCount > 0 && <span className="badge-dot">{cartCount}</span>}
           </button>
-          <NavItem icon={<IconHeart size={18} />} label="관심 상품" />
-          <NavItem icon={<IconUsers size={18} />} label="거래 판매사" />
+          <NavItem icon={<IconHeart size={18} />} label="관심 상품" active={view === 'favorites'} onClick={() => (isLoggedIn ? onNavigate('favorites') : onRequireLogin())} />
+          <NavItem icon={<IconUsers size={18} />} label="거래 판매사" active={view === 'suppliers'} onClick={() => (isLoggedIn ? onNavigate('suppliers') : onRequireLogin())} />
         </>
       )}
 
@@ -95,7 +95,7 @@ export function Sidebar({ role, isLoggedIn, view, onNavigate, onCartOpen, onRequ
       <div className="nav-group-label">계정</div>
       {isLoggedIn ? (
         <>
-          <NavItem icon={<IconSettings size={18} />} label="설정" />
+          <NavItem icon={<IconSettings size={18} />} label="설정" active={view === 'settings'} onClick={() => onNavigate('settings')} />
           <NavItem icon={<IconLogOut size={18} />} label="로그아웃" onClick={onLogout} />
         </>
       ) : (
@@ -103,7 +103,7 @@ export function Sidebar({ role, isLoggedIn, view, onNavigate, onCartOpen, onRequ
       )}
 
       <div className="sidebar-footer">
-        <button type="button" className="user-chip w-full text-left">
+        <button type="button" className="user-chip w-full text-left" onClick={isLoggedIn ? () => onNavigate('account') : onRequireLogin}>
           <div className="user-avatar">
             {isLoggedIn ? (isSeller ? '한' : '신') : '게'}
           </div>

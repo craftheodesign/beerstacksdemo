@@ -27,17 +27,21 @@ import { ADMIN_USERS, AdminUserMgmt, type AdminUser } from './screens/admin/Admi
 import { AdminBulkUpload } from './screens/admin/AdminBulkUpload'
 import { AdminIntegrationMonitor } from './screens/admin/AdminIntegrationMonitor'
 import { AdminAccountEditor } from './screens/admin/AdminAccountEditor'
+import { AccountScreen, FavoritesScreen, NotificationsScreen, SettingsScreen, SuppliersScreen } from './screens/account/AccountScreens'
 import { BEER_PRODUCTS, SAMPLE_ORDERS, orderUnitPrice, salesUnitName, unitSpecLabel, type BeerProduct, type Order, type Role } from './data'
-import { IconClose } from './icons'
+import { IconClose, IconSparkles } from './icons'
 
 type View =
   | 'login' | 'signup'
+  | 'account' | 'settings' | 'favorites' | 'suppliers' | 'notifications'
   | 'catalog' | 'orders' | 'orderDetail' | 'checkout' | 'orderComplete'
   | 'seller' | 'sellerOrderDetail' | 'sellerProducts' | 'sellerInventory' | 'sellerSettlement'
   | 'adminUsers' | 'adminBulkUpload' | 'adminMonitor' | 'adminAccountEdit'
 
 const PAGE_TITLE: Record<View, string> = {
   login: '로그인', signup: '회원가입',
+  account: '계정', settings: '설정', favorites: '관심 상품',
+  suppliers: '거래 판매사', notifications: '알림',
   catalog: '상품 탐색', orders: '주문 내역', orderDetail: '주문 상세',
   checkout: '결제', orderComplete: '주문 완료',
   seller: '대시보드', sellerOrderDetail: '주문 처리',
@@ -48,6 +52,7 @@ const PAGE_TITLE: Record<View, string> = {
 
 const VIEW_VALUES: View[] = [
   'login', 'signup',
+  'account', 'settings', 'favorites', 'suppliers', 'notifications',
   'catalog', 'orders', 'orderDetail', 'checkout', 'orderComplete',
   'seller', 'sellerOrderDetail', 'sellerProducts', 'sellerInventory', 'sellerSettlement',
   'adminUsers', 'adminBulkUpload', 'adminMonitor', 'adminAccountEdit',
@@ -148,14 +153,16 @@ export default function App() {
   const [completedOrder, setCompletedOrder] = useState<Order | null>(qaBootstrap.completedOrder)
   const [editingUser, setEditingUser] = useState<AdminUser | null>(qaBootstrap.editingUser)
   const [search, setSearch] = useState(qaBootstrap.search)
-  const [saved, setSaved] = useState<Set<string>>(new Set(['BS-10031', 'BS-40205']))
+  const [saved, setSaved] = useState<Set<string>>(new Set([BEER_PRODUCTS[0]?.id, BEER_PRODUCTS[6]?.id].filter(Boolean)))
   const [cart, setCart] = useState<CartItem[]>(qaBootstrap.cart)
   const [orders, setOrders] = useState<Order[]>(SAMPLE_ORDERS)
 
   // Role-based auto view switch
   useEffect(() => {
+    const sharedViews: View[] = ['account', 'settings', 'favorites', 'suppliers', 'notifications']
     const sellerViews: View[] = ['seller', 'sellerOrderDetail', 'sellerProducts', 'sellerInventory', 'sellerSettlement']
     const adminViews: View[] = ['adminUsers', 'adminBulkUpload', 'adminMonitor', 'adminAccountEdit']
+    if (sharedViews.includes(view)) return
     if (role === 'seller' && !sellerViews.includes(view)) setView('seller')
     if (role === 'admin' && !adminViews.includes(view)) setView('adminUsers')
     if (role !== 'seller' && role !== 'admin' && (sellerViews.includes(view) || adminViews.includes(view))) setView('catalog')
@@ -324,6 +331,7 @@ export default function App() {
             placeholder={isSearchable}
             onLogin={requireLogin}
             onTweaks={() => setTweaksOpen(v => !v)}
+            onNotifications={() => setView('notifications')}
           />
         }
         mobileTopbar={
@@ -339,6 +347,7 @@ export default function App() {
                 로그인
               </Button>
             )}
+            onNotifications={() => setView('notifications')}
           />
         }
         mobileSearch={
@@ -352,7 +361,6 @@ export default function App() {
             onNavigate={setView as (v: string) => void}
             onCartOpen={() => setCartOpen(true)}
             onRequireLogin={requireLogin}
-            onTweaks={() => setTweaksOpen(v => !v)}
             cartCount={cartCount}
           />
         }
@@ -372,6 +380,17 @@ export default function App() {
         {view === 'orderComplete' && (
           <OrderCompleteScreen orderId={completedOrder?.id} total={completedOrder?.total} onViewOrders={() => { setCurrentOrder(completedOrder); setView('orders') }} onContinue={() => setView('catalog')} />
         )}
+        {view === 'account' && (
+          <AccountScreen role={role} onSettings={() => setView('settings')} />
+        )}
+        {view === 'settings' && (
+          <SettingsScreen role={role} density={density} />
+        )}
+        {view === 'favorites' && (
+          <FavoritesScreen saved={saved} role={role} onOpenProduct={openProduct} onAddToCart={p => addToCart(p)} />
+        )}
+        {view === 'suppliers' && <SuppliersScreen />}
+        {view === 'notifications' && <NotificationsScreen role={role} />}
         {view === 'seller' && (
           <SellerDashboard onRoleSwitch={() => setRole('buyer_retail')} onOpenOrder={o => { setCurrentOrder(o); setView('sellerOrderDetail') }} />
         )}
@@ -391,7 +410,7 @@ export default function App() {
         )}
       </AppShell>
 
-      <ProductSheet open={sheetOpen} product={selected} isLoggedIn={isLoggedIn} onClose={() => setSheetOpen(false)} onAddToCart={addToCart} onRequireLogin={requireLogin} role={role} />
+      <ProductSheet open={sheetOpen} product={selected} isLoggedIn={isLoggedIn} onClose={() => setSheetOpen(false)} onAddToCart={addToCart} onRequireLogin={requireLogin} role={role} saved={selected ? saved.has(selected.id) : false} onToggleSave={toggleSave} />
 
       <CartDrawer
         open={cartOpen}
@@ -404,15 +423,27 @@ export default function App() {
         role={role}
       />
 
+      {isLoggedIn && (
+        <Button
+          variant="outline"
+          size="icon"
+          className="fixed left-4 top-1/2 z-30 h-12 w-12 -translate-y-1/2 rounded-full bg-white text-black shadow-s3 hover:bg-white lg:hidden"
+          onClick={() => setTweaksOpen(v => !v)}
+          title="Tweaks"
+        >
+          <IconSparkles size={18} />
+        </Button>
+      )}
+
       {/* Tweaks panel */}
-      <div className={`surface-panel-fill fixed top-0 right-0 h-full w-[280px] border-l border-stroke-subtle z-50 shadow-s3 flex flex-col transition-transform duration-300 ${tweaksOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-stroke-subtle">
+      <div className={`surface-panel-fill fixed left-4 right-4 top-1/2 z-50 flex max-h-[72vh] -translate-y-1/2 flex-col overflow-hidden rounded-[8px] border border-stroke-subtle shadow-s3 transition-all duration-200 sm:left-[248px] sm:right-auto sm:w-[320px] lg:left-[272px] ${tweaksOpen ? 'pointer-events-auto translate-x-0 opacity-100 scale-100' : 'pointer-events-none -translate-x-3 opacity-0 scale-[0.98]'}`}>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-stroke-subtle">
           <h4 className="font-bold text-title-md text-text-strong">Tweaks</h4>
           <Button variant="ghost" size="icon" className="w-7 h-7" onClick={() => setTweaksOpen(false)}>
             <IconClose size={14} />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           <Card tone="muted" padding="sm">
             <div className="text-label-md font-semibold text-text-strong mb-2">계정 유형 (가격 정책)</div>
             <SegmentedControl value={role} onChange={setRole} options={roleOptions} size="sm" />
@@ -430,7 +461,12 @@ export default function App() {
               {([
                 ['로그인', () => setView('login')],
                 ['회원가입', () => setView('signup')],
+                ['계정', () => setView('account')],
+                ['설정', () => setView('settings')],
+                ['알림', () => setView('notifications')],
                 ['상품 탐색', () => setView('catalog')],
+                ['관심 상품', () => setView('favorites')],
+                ['거래 판매사', () => setView('suppliers')],
                 ['주문 내역', () => setView('orders')],
                 ['결제 화면', () => { setCart([{ ...BEER_PRODUCTS[0], qty: 2 }, { ...BEER_PRODUCTS[6], qty: 1 }]); setView('checkout') }],
                 ['주문 상세', () => { setCurrentOrder(orders[0]); setView('orderDetail') }],

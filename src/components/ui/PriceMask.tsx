@@ -27,7 +27,7 @@ export function PriceMask({
         {children}
       </div>
       <span className="pointer-events-none absolute inset-0 flex items-stretch justify-start">
-        <span className="flex w-full items-center rounded-pill bg-white/92 px-3 py-1 text-[11px] font-semibold text-text-subtle shadow-s1 backdrop-blur-sm">
+        <span className="flex w-full items-center rounded-pill bg-white/92 px-3 py-1 text-[11px] font-semibold text-text-subtle backdrop-blur-sm">
           {label}
         </span>
       </span>

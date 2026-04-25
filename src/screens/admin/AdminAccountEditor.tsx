@@ -3,6 +3,7 @@ import { IconArrowLeft, IconAlertTriangle } from '../../icons'
 import { type AdminUser } from './AdminUserMgmt'
 import { Button } from '../../components/ui/Button'
 import { SegmentedControl } from '../../components/ui/SegmentedControl'
+import { showToast } from '../../components/ui/Toast'
 
 type AccountType = 'buyer_retail' | 'buyer_wholesale' | 'seller' | 'admin'
 type AccountStatus = '활성' | '비활성' | '정지'
@@ -72,10 +73,10 @@ export function AdminAccountEditor({ user, onBack }: Props) {
         <div className="divider" />
 
         <div style={{ display: 'flex', gap: 10 }}>
-          <Button size="sm" variant="critical">비활성화</Button>
+          <Button size="sm" variant="critical" onClick={() => { setStatus('비활성'); showToast('계정을 비활성 상태로 표시했습니다.', 'info') }}>비활성화</Button>
           <span className="spacer" />
           <Button variant="outline" onClick={onBack}>취소</Button>
-          <Button variant="primary">변경 저장</Button>
+          <Button variant="primary" onClick={() => showToast(`${user?.name || '신촌마트'} 계정 변경 사항을 저장했습니다.`)}>변경 저장</Button>
         </div>
       </div>
     </div>

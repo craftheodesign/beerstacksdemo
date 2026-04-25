@@ -1,4 +1,4 @@
-import { IconBell } from '../../icons'
+import { IconBell, IconSparkles } from '../../icons'
 import { Button } from '../ui/Button'
 
 interface Props {
@@ -8,9 +8,10 @@ interface Props {
   placeholder?: string
   onLogin: () => void
   onTweaks: () => void
+  onNotifications: () => void
 }
 
-export function Topbar({ search, isLoggedIn, onSearch, placeholder = '상품명, 판매사, 제조사로 검색', onLogin, onTweaks }: Props) {
+export function Topbar({ search, isLoggedIn, onSearch, placeholder = '상품명, 판매사, 제조사로 검색', onLogin, onTweaks, onNotifications }: Props) {
   return (
     <div className="topbar">
       <div className="search">
@@ -23,12 +24,12 @@ export function Topbar({ search, isLoggedIn, onSearch, placeholder = '상품명,
       <div className="topbar-actions">
         {isLoggedIn ? (
           <>
-            <button type="button" className="icon-btn" title="알림">
+            <button type="button" className="icon-btn" title="알림" onClick={onNotifications}>
               <IconBell size={18} />
               <span className="pip" />
             </button>
-            <Button variant="outline" size="sm" onClick={onTweaks}>
-              ✦ Tweaks
+            <Button variant="outline" size="icon" className="h-9 w-9 bg-white text-black shadow-s2 hover:bg-white" onClick={onTweaks} title="Tweaks">
+              <IconSparkles size={16} />
             </Button>
           </>
         ) : (

@@ -7,9 +7,10 @@ interface Props {
   showBack?: boolean
   onBack?: () => void
   actions?: ReactNode
+  onNotifications?: () => void
 }
 
-export function MobileTopbar({ title, showBack, onBack, actions }: Props) {
+export function MobileTopbar({ title, showBack, onBack, actions, onNotifications }: Props) {
   const isCatalog = title === '상품 탐색'
 
   return (
@@ -26,7 +27,7 @@ export function MobileTopbar({ title, showBack, onBack, actions }: Props) {
       </div>
       <div className="mb-actions">
         {actions ?? (
-          <button type="button" className="icon-btn" title="알림">
+          <button type="button" className="icon-btn" title="알림" onClick={onNotifications}>
             <IconBell size={18} />
             <span className="pip" />
           </button>

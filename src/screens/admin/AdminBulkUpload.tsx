@@ -4,12 +4,34 @@ import { IconCheck, IconWand } from '../../icons'
 import { Button } from '../../components/ui/Button'
 import { ProgressStepper } from '../../components/ui/ProgressStepper'
 import { Select } from '../../components/ui/Select'
+import { showToast } from '../../components/ui/Toast'
 
 const STEPS = ['파일 업로드', '미리보기/검증', '오류 수정', '등록 완료']
 const ERRORS = [
   { type: '오류' as const, code: 'DUPLICATE_CODE', msg: 'SKU002가 2회 등장. 상품 코드 수정 필요.', row: 12 },
   { type: '오류' as const, code: 'MISSING_FIELD', msg: '판매 단위, 박스당 입수량, 페어링 카테고리 중 필수값 누락.', row: 23 },
   { type: '경고' as const, code: 'PRICE_OUTLIER', msg: '평균 대비 25% 이상 높음. 검토 후 진행 가능.', row: 7 },
+]
+type BulkEditableField = 'code' | 'salesUnit' | 'spec'
+const BULK_EDIT_ROWS = [
+  {
+    row: 12,
+    code: 'SKU002',
+    name: '병맥주 B',
+    salesUnit: 'box',
+    spec: '24병/박스',
+    error: '중복 코드',
+    editable: ['code'] as BulkEditableField[],
+  },
+  {
+    row: 23,
+    code: 'SKU009',
+    name: '크래프트 라거 A',
+    salesUnit: '',
+    spec: '',
+    error: '필수값 누락',
+    editable: ['salesUnit', 'spec'] as BulkEditableField[],
+  },
 ]
 const REQUIRED_COLUMNS = [
   'seller_code',
@@ -59,7 +81,7 @@ export function AdminBulkUpload() {
               />
             </div>
             <div style={{ paddingTop: 22 }}>
-              <Button variant="outline">
+              <Button variant="outline" onClick={() => showToast('벌크 업로드 템플릿 다운로드를 준비했습니다.', 'info')}>
               <IconWand size={16} /> 템플릿 다운로드
               </Button>
             </div>
@@ -189,6 +211,48 @@ export function AdminBulkUpload() {
               </tbody>
             </table>
           </div>
+
+          <div className="m-bulk-errors">
+            {BULK_EDIT_ROWS.map(row => (
+              <article key={row.row} className="m-responsive-card">
+                <div className="m-responsive-card-head">
+                  <div>
+                    <div className="m-responsive-code">{row.row}행</div>
+                    <div className="m-responsive-title">{row.name}</div>
+                  </div>
+                  <Badge variant="critical">{row.error}</Badge>
+                </div>
+
+                <div className="m-responsive-grid">
+                  <label className="m-responsive-field">
+                    <span className="m-responsive-label">상품 코드</span>
+                    {row.editable.includes('code') ? (
+                      <input defaultValue={row.code} className="m-responsive-input is-error" />
+                    ) : (
+                      <span className="m-responsive-value">{row.code}</span>
+                    )}
+                  </label>
+                  <label className="m-responsive-field">
+                    <span className="m-responsive-label">판매 단위</span>
+                    {row.editable.includes('salesUnit') ? (
+                      <input placeholder="box/keg" className="m-responsive-input is-error" />
+                    ) : (
+                      <span className="m-responsive-value">{row.salesUnit}</span>
+                    )}
+                  </label>
+                  <label className="m-responsive-field">
+                    <span className="m-responsive-label">입수/규격</span>
+                    {row.editable.includes('spec') ? (
+                      <input placeholder="24병/박스" className="m-responsive-input is-error" />
+                    ) : (
+                      <span className="m-responsive-value">{row.spec}</span>
+                    )}
+                  </label>
+                </div>
+              </article>
+            ))}
+          </div>
+
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
             <Button variant="outline" onClick={() => setStep(2)}>재검증</Button>
             <Button variant="primary" onClick={() => setStep(4)}>등록 완료</Button>

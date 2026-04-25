@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Badge } from '../../components/ui/Badge'
 import { IconSettings, IconSearch } from '../../icons'
+import { showToast } from '../../components/ui/Toast'
 
 export const ADMIN_USERS = [
   { name: '신촌마트', type: 'buyer_retail', status: '승인대기', since: '2026-04-18' },
@@ -25,10 +26,16 @@ interface Props {
 }
 
 export function AdminUserMgmt({ onEditUser }: Props) {
+  const [users, setUsers] = useState(ADMIN_USERS)
   const [filter, setFilter] = useState('전체')
   const [search, setSearch] = useState('')
 
-  const list = ADMIN_USERS.filter(u => {
+  const updateStatus = (name: string, status: AdminUser['status']) => {
+    setUsers(items => items.map(item => item.name === name ? { ...item, status } : item))
+    showToast(`${name} 계정 상태가 ${status}(으)로 변경되었습니다.`)
+  }
+
+  const list = users.filter(u => {
     if (filter === '승인대기만' && u.status !== '승인대기') return false
     if (search && !u.name.includes(search)) return false
     return true
@@ -45,10 +52,10 @@ export function AdminUserMgmt({ onEditUser }: Props) {
 
       <div className="stat-row" style={{ marginBottom: 20 }}>
         {[
-          { label: '전체 계정', v: ADMIN_USERS.length },
-          { label: '승인대기', v: ADMIN_USERS.filter(u => u.status === '승인대기').length, warn: true },
-          { label: '활성', v: ADMIN_USERS.filter(u => u.status === '활성').length },
-          { label: '정지', v: ADMIN_USERS.filter(u => u.status === '정지').length },
+          { label: '전체 계정', v: users.length },
+          { label: '승인대기', v: users.filter(u => u.status === '승인대기').length, warn: true },
+          { label: '활성', v: users.filter(u => u.status === '활성').length },
+          { label: '정지', v: users.filter(u => u.status === '정지').length },
         ].map(s => (
           <div key={s.label} className="stat">
             <span className="stat-label">{s.label}</span>
@@ -108,15 +115,15 @@ export function AdminUserMgmt({ onEditUser }: Props) {
                   <div className="row" style={{ gap: 6, justifyContent: 'flex-end' }}>
                     {u.status === '승인대기' && (
                       <>
-                        <button className="btn btn-sm btn-primary">승인</button>
-                        <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)', borderColor: 'var(--red-700)' }}>반려</button>
+                        <button className="btn btn-sm btn-primary" onClick={() => updateStatus(u.name, '활성')}>승인</button>
+                        <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)', borderColor: 'var(--red-700)' }} onClick={() => updateStatus(u.name, '정지')}>반려</button>
                       </>
                     )}
                     {u.status === '활성' && (
-                      <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)' }}>정지</button>
+                      <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)' }} onClick={() => updateStatus(u.name, '정지')}>정지</button>
                     )}
                     {u.status === '정지' && (
-                      <button className="btn btn-sm btn-outline">활성화</button>
+                      <button className="btn btn-sm btn-outline" onClick={() => updateStatus(u.name, '활성')}>활성화</button>
                     )}
                     <button className="btn btn-sm btn-ghost" onClick={() => onEditUser(u)}>
                       <IconSettings size={14} /> 권한 수정
@@ -127,6 +134,41 @@ export function AdminUserMgmt({ onEditUser }: Props) {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="m-admin-users">
+        {list.map(u => (
+          <article key={u.name} className="m-responsive-card">
+            <div className="m-responsive-card-head">
+              <div>
+                <div className="m-responsive-title">{u.name}</div>
+                <div className="m-responsive-sub">가입일 {u.since}</div>
+              </div>
+              <div className="m-responsive-badges">
+                <Badge variant="neutral">{typeLabel[u.type]}</Badge>
+                <Badge variant={statusBadgeMap[u.status]} dot>{u.status}</Badge>
+              </div>
+            </div>
+
+            <div className="m-responsive-actions">
+              {u.status === '승인대기' && (
+                <>
+                  <button className="btn btn-sm btn-primary" onClick={() => updateStatus(u.name, '활성')}>승인</button>
+                  <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)', borderColor: 'var(--red-700)' }} onClick={() => updateStatus(u.name, '정지')}>반려</button>
+                </>
+              )}
+              {u.status === '활성' && (
+                <button className="btn btn-sm btn-outline" style={{ color: 'var(--red-700)' }} onClick={() => updateStatus(u.name, '정지')}>정지</button>
+              )}
+              {u.status === '정지' && (
+                <button className="btn btn-sm btn-outline" onClick={() => updateStatus(u.name, '활성')}>활성화</button>
+              )}
+              <button className="btn btn-sm btn-ghost" onClick={() => onEditUser(u)}>
+                <IconSettings size={14} /> 권한 수정
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   )

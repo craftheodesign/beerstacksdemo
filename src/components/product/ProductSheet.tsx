@@ -30,9 +30,11 @@ interface Props {
   onAddToCart: (p: BeerProduct, qty: number) => void
   onRequireLogin: () => void
   role: Role
+  saved: boolean
+  onToggleSave: (id: string) => void
 }
 
-export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, onRequireLogin, role }: Props) {
+export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, onRequireLogin, role, saved, onToggleSave }: Props) {
   const [qty, setQty] = useState(1)
   const [thumbIdx, setThumbIdx] = useState(0)
   useEffect(() => { setQty(1); setThumbIdx(0) }, [product?.id])
@@ -175,8 +177,20 @@ export function ProductSheet({ open, product, isLoggedIn, onClose, onAddToCart, 
 
         <div className="sheet-footer product-sheet-footer">
           <QtyStepper value={qty} onChange={setQty} min={1} size="lg" className="product-sheet-qty" />
-          <Button variant="outline" size="lg" className="product-sheet-wish">
-            <IconHeart size={16} /> 관심
+          <Button
+            variant="outline"
+            size="lg"
+            className="product-sheet-wish"
+            onClick={() => {
+              if (!isLoggedIn) {
+                onClose()
+                onRequireLogin()
+                return
+              }
+              onToggleSave(product.id)
+            }}
+          >
+            <IconHeart size={16} /> {saved ? '관심 해제' : '관심'}
           </Button>
           <Button
             variant="primary"

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Badge } from '../../components/ui/Badge'
 import { IconBox, IconTag, IconAlertTriangle, IconPlus } from '../../icons'
 import { Button } from '../../components/ui/Button'
+import { showToast } from '../../components/ui/Toast'
 
 const ITEMS = [
   { code: 'SKU001', name: '한강 페일 에일 330ml', current: 412, reserved: 24, memo: null as string | null },
@@ -22,7 +23,7 @@ export function SellerInventory() {
           <div className="page-title">재고 현황</div>
           <div className="page-sub">현재 재고와 예약 재고를 확인하고 수기 조정하세요.</div>
         </div>
-        <Button variant="primary"><IconPlus size={16} /> 재고 추가</Button>
+        <Button variant="primary" onClick={() => showToast('새 재고 입고 등록을 준비했습니다.', 'info')}><IconPlus size={16} /> 재고 추가</Button>
       </div>
 
       <div className="stat-row" style={{ marginBottom: 20 }}>
@@ -125,7 +126,7 @@ export function SellerInventory() {
                     }}
                   />
                 </div>
-                <Button variant="primary">적용</Button>
+                <Button variant="primary" onClick={() => { setAdjustOpen(null); showToast(`${it.name} 재고 조정을 적용했습니다.`) }}>적용</Button>
                 <Button variant="ghost" onClick={() => setAdjustOpen(null)}>취소</Button>
               </div>
             )}

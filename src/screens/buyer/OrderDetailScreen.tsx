@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { ProgressStepper } from '../../components/ui/ProgressStepper'
+import { showToast } from '../../components/ui/Toast'
 
 interface Props {
   order: Order | null
@@ -47,7 +48,7 @@ export function OrderDetailScreen({ order, onBack, onConfirmReceipt }: Props) {
                 <IconCheck size={16} /> 수령 완료
               </Button>
             )}
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => showToast('주문 내역에서 재주문을 바로 실행할 수 있습니다.', 'info')}>
               <IconRepeat size={16} /> 재주문
             </Button>
           </>
